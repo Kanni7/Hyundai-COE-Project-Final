@@ -11,7 +11,7 @@ import threading
 from pathlib import Path
 
 from fastapi import APIRouter, FastAPI, File, Form, HTTPException, UploadFile
-from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi.responses import HTMLResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -41,6 +41,11 @@ class TextIn(BaseModel):
 class UnderstandIn(BaseModel):
     text: str = Field(max_length=500)
     state: dict = Field(default_factory=dict)
+
+
+class VoiceIn(BaseModel):
+    text: str = Field(min_length=1, max_length=600)
+    lang: str | None = Field(default=None, max_length=8)  # the cockpit's reply language ("hi", "en")
 
 
 class AsrModeIn(BaseModel):
@@ -85,6 +90,21 @@ def create_app(config: AppConfig | None = None, pipeline=None, legacy: bool = Fa
             threading.Thread(target=_start_car_llm, daemon=True).start()
         else:
             car["error"] = f"model not found: {config.car_llm.model_path}"
+
+        # MYRA's speaking voice (Kokoro-82M); until it loads, or if it cannot, the cockpit uses the browser voice.
+        car["voice_error"] = "loading"
+
+        def _start_car_voice():
+            try:
+                from ..local_ai.car_voice import CarVoice
+                car["voice"] = CarVoice(config.runtime.root / "data" / "voice")  # rendered clips, kept
+                car["voice_error"] = None
+                print(f"[OK] Car voice ready: {car['voice'].name}")
+            except Exception as e:
+                car["voice_error"] = str(e)
+                print(f"[NOTE] Car voice unavailable (browser voice used): {e}")
+
+        threading.Thread(target=_start_car_voice, daemon=True).start()
     speaker = speaker or SpeakerID(config.speaker)  # model loads on first use
     bharat = bharat or BharatServices.from_config(config.bharat)  # services load lazily: free until used
     if command_llm is None:
@@ -180,6 +200,7 @@ def create_app(config: AppConfig | None = None, pipeline=None, legacy: bool = Fa
                 "llm_ready": car["llm"] is not None or command_llm is not None,
                 "car_llm": getattr(car["llm"], "name", None), "car_llm_ready": car["llm"] is not None,
                 "car_llm_error": car["error"],
+                "voice": getattr(car.get("voice"), "name", None), "voice_error": car.get("voice_error", "not started"),
                 "vehicle": pipeline.vehicle.name, "mock": str(nlu).startswith("fake")}
 
     @api.post("/car/understand")
@@ -211,6 +232,18 @@ def create_app(config: AppConfig | None = None, pipeline=None, legacy: bool = Fa
             intents, seconds = command_llm.interpret(body.text)
         print(f"[API /interpret] {seconds:.2f}s '{body.text}' -> {intents}")
         return {"intents": intents, "latency_s": round(seconds, 3), "model": command_llm.name}
+
+    @api.post("/voice")
+    def voice(body: VoiceIn):
+        """Reply -> WAV in the car's voice (Kokoro-82M: af_heart for English, hf_alpha for Hindi/Hinglish)."""
+        v = car.get("voice")
+        if v is None:
+            raise HTTPException(503, {"code": "voice_unavailable", "message": car.get("voice_error", "not started")})
+        try:
+            wav = v.say(body.text, body.lang)
+        except Exception as e:  # the cockpit falls back to the browser voice
+            raise HTTPException(503, {"code": "voice_failed", "message": type(e).__name__})
+        return Response(wav, media_type="audio/wav")
 
     @api.post("/asr-mode")
     def asr_mode(body: AsrModeIn):
