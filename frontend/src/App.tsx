@@ -6,7 +6,7 @@ import { getTimeGreeting, initialCar, runIntents } from './state/car';
 import { parseCommand, type NluContext, type ParseResult } from './nlu/parser';
 import { carAudio } from './lib/audio';
 import { engine } from './lib/engine';
-import { speak, useSpeechRecognition } from './lib/speech';
+import { speak, stopSpeaking, useSpeechRecognition } from './lib/speech';
 import { ApiError, BACKEND_DOMAIN, backend, fetchRoute, recordAudio, toIntent, type BackendHealth, type Entitlement, type SpeakerStatus, type Transcription, type WindSettings, type WindTestResult } from './lib/backend';
 import { suggestionsFor } from './lib/intents';
 import { Cockpit, type CockpitView } from './components/Cockpit';
@@ -452,7 +452,7 @@ export default function App() {
         if (ttsRef.current && 'speechSynthesis' in window) {
           speak(text,
             () => { setPhase('speaking'); carAudio.duck(true); },
-            () => { setPhase('idle'); carAudio.duck(false); answerBack(); });
+            () => { setPhase('idle'); carAudio.duck(false); answerBack(); }, undefined, replyLang);
           // Some browsers never fire onstart without voices; don't get stuck.
           window.setTimeout(() => setPhase((p) => (p === 'thinking' ? 'idle' : p)), 1500);
         } else {
@@ -759,12 +759,12 @@ export default function App() {
     carAudio.unlock();
     if (windTestBusy) return;
     if (useServerAsr) {
-      if (!recording) { window.speechSynthesis?.cancel(); carAudio.chime('listen'); }
+      if (!recording) { stopSpeaking(); carAudio.chime('listen'); }
       void toggleServerMic();
       return;
     }
     if (speech.listening) { speech.stop(); return; }
-    window.speechSynthesis?.cancel();
+    stopSpeaking();
     carAudio.chime('listen');
     speech.start(speechLang);
   }, [speech, speechLang, useServerAsr, recording, toggleServerMic, windTestBusy]);
@@ -1060,7 +1060,7 @@ export default function App() {
           <SettingsMenu status={status} speechLang={speechLang} onLang={setSpeechLang}
             voiceTier={server ? entitlement : null}
             onDevTier={(tier) => void backend.setDevTier(tier).then(setEntitlement, () => {})}
-            tts={tts} onTts={(v) => { setTts(v); if (!v) window.speechSynthesis?.cancel(); }}
+            tts={tts} onTts={(v) => { setTts(v); if (!v) stopSpeaking(); }}
              asr={serverAsr && speech.supported ? asrMode : undefined} onAsr={setAsrMode}
              sceneLabel={SCENE_LABEL[car.scene]} onNextScene={() => handleIntent({ type: 'scene', scene: NEXT_SCENE[car.scene] })}
              showLog={showLog} onLog={setShowLog}

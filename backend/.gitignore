@@ -26,3 +26,5 @@ reports/_asr_items.json
 data/usage/
 data/entitlements.json
 .venv-train/
+# rendered speech clips (local_ai/car_voice.py): regenerated with scripts/prerender_voice.py
+data/voice/

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { API } from './backend';
 
 // Minimal typings for the Web Speech API (not in lib.dom for all TS versions).
 interface RecognitionResult { isFinal: boolean; 0: { transcript: string } }
@@ -254,15 +255,93 @@ export function useSpeechVoices() {
   return { pref, setPref, availableVoices, activeVoice };
 }
 
-/** Speaks a reply using an authentic Indian voice. */
+// The car's own voice (backend POST /voice: Kokoro-82M af_heart, MYRA's voice). The browser voice is the fallback.
+const VOICE_TIMEOUT_MS = 6000;
+let speechTurn = 0; // a newer speak() or stopSpeaking() ends the older one
+let carAudio: HTMLAudioElement | null = null;
+
+/** Silences whatever the car is saying (car voice or browser voice). */
+export function stopSpeaking() {
+  speechTurn++;
+  if (carAudio) {
+    carAudio.pause();
+    URL.revokeObjectURL(carAudio.src);
+    carAudio = null;
+  }
+  if (typeof window !== 'undefined') window.speechSynthesis?.cancel();
+}
+
+/**
+ * Speaks a reply in the car's voice (English, Hindi and Hinglish); the browser's Indian voice when that is
+ * unavailable or for other Indian scripts. `lang`: the reply's language ("hi" for the romanised Hindi templates).
+ */
 export function speak(
   text: string,
   onStart?: () => void,
   onEnd?: () => void,
-  prefOverride?: string
+  prefOverride?: string,
+  lang?: string,
 ) {
-  if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+  if (typeof window === 'undefined') {
     onEnd?.();
+    return;
+  }
+  stopSpeaking();
+  const turn = speechTurn;
+  let done = false;
+  const finish = () => {
+    if (!done) {
+      done = true;
+      onEnd?.();
+    }
+  };
+  const fallback = () => { if (turn === speechTurn) browserSpeak(text, prefOverride, onStart, finish); };
+  if (/[ঀ-෿]/.test(text)) { // Bengali, Tamil, ... scripts: the car voice speaks English and Hindi only
+    fallback();
+    return;
+  }
+  const ctrl = new AbortController();
+  const timer = window.setTimeout(() => ctrl.abort(), VOICE_TIMEOUT_MS);
+  fetch(`${API}/voice`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ text: spokenText(text), lang }),
+    signal: ctrl.signal,
+  })
+    .then((res) => (res.ok ? res.blob() : Promise.reject(new Error(String(res.status)))))
+    .then((wav) => {
+      if (turn !== speechTurn) return finish(); // cancelled while it was rendering
+      const audio = new Audio(URL.createObjectURL(wav));
+      carAudio = audio;
+      const end = () => {
+        if (carAudio === audio) { URL.revokeObjectURL(audio.src); carAudio = null; }
+        finish();
+      };
+      audio.onplay = () => onStart?.();
+      audio.onended = end;
+      audio.onpause = end; // stopSpeaking()
+      audio.onerror = () => { end(); };
+      audio.play().catch(() => { if (carAudio === audio) carAudio = null; fallback(); });
+    })
+    .catch(fallback)
+    .finally(() => window.clearTimeout(timer));
+}
+
+/** Spoken form of automotive text (units, currency, abbreviations). */
+function spokenText(text: string): string {
+  return text
+    .replace(/°C/gi, ' degrees')
+    .replace(/₹\s?([\d,.]+)/g, '$1 rupees')
+    .replace(/km\/h/gi, ' kilometers per hour')
+    .replace(/psi/gi, 'P S I')
+    .replace(/ACC/g, 'Accessory mode')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function browserSpeak(text: string, prefOverride: string | undefined, onStart: (() => void) | undefined, finish: () => void) {
+  if (!('speechSynthesis' in window)) {
+    finish();
     return;
   }
   window.speechSynthesis.cancel();
@@ -273,16 +352,7 @@ export function speak(
     loadVoices();
   }
 
-  // Pre-process spoken automotive text for natural Indian pronunciation:
-  const cleanText = text
-    .replace(/°C/gi, ' degrees')
-    .replace(/₹\s?([\d,.]+)/g, '$1 rupees')
-    .replace(/km\/h/gi, ' kilometers per hour')
-    .replace(/psi/gi, 'P S I')
-    .replace(/ACC/g, 'Accessory mode')
-    .replace(/\s+/g, ' ')
-    .trim();
-
+  const cleanText = spokenText(text);
   const u = new SpeechSynthesisUtterance(cleanText);
   const voice = pickBestVoice(prefOverride, cleanText);
   if (voice) {
@@ -296,13 +366,6 @@ export function speak(
   u.rate = 0.96;
   u.pitch = 1.0;
 
-  let done = false;
-  const finish = () => {
-    if (!done) {
-      done = true;
-      onEnd?.();
-    }
-  };
   u.onstart = () => onStart?.();
   u.onend = () => finish();
   u.onerror = () => finish();
