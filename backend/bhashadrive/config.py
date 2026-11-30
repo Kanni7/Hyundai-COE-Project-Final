@@ -17,6 +17,11 @@ try:
 except ImportError:  # python-dotenv is optional
     pass
 
+# Keys pasted into a dashboard often carry a stray space, tab or newline; HTTP clients reject such header values.
+for _k, _v in list(os.environ.items()):
+    if _k.endswith("_API_KEY") and _v != _v.strip():
+        os.environ[_k] = _v.strip()
+
 
 def _env(name: str, default: str) -> str:
     return os.environ.get(name, default)
@@ -87,6 +92,25 @@ class CommandLLMConfig:
 
 
 @dataclass
+class CarLLMConfig:
+    """The car's on-device LLM (local_ai/car_llm.py): llama-server with CUDA on the car computer's GPU.
+
+    Qwen3.5-4B Q4_K_M (2.7 GB) is the largest model that fits whole in a 6 GB laptop GPU next to the desktop:
+    median 0.54 s per command (reports/car_llm_eval_Qwen3.5-4B-Q4_K_M.json). An 8B model would spill to the CPU.
+    """
+
+    model_path: Path = field(default_factory=lambda: _abs(_env("BD_CAR_LLM_PATH", "models/llm/Qwen3.5-4B-Q4_K_M.gguf")))
+    server_path: Path = field(default_factory=lambda: _abs(_env("BD_CAR_LLM_SERVER", "models/runtime/llama.cpp/llama-server.exe")))
+    port: int = field(default_factory=lambda: _env_int("BD_CAR_LLM_PORT", 8091))
+    gpu_layers: int = field(default_factory=lambda: _env_int("BD_CAR_LLM_GPU_LAYERS", 99))
+    ctx: int = field(default_factory=lambda: _env_int("BD_CAR_LLM_CTX", 4096))
+    # Room for MAX_COMMANDS commands or a two-sentence answer.
+    max_tokens: int = field(default_factory=lambda: _env_int("BD_CAR_LLM_MAX_TOKENS", 200))
+    timeout_s: float = field(default_factory=lambda: _env_float("BD_CAR_LLM_TIMEOUT_S", 15.0))
+    start_timeout_s: float = field(default_factory=lambda: _env_float("BD_CAR_LLM_START_TIMEOUT_S", 120.0))
+
+
+@dataclass
 class BharatConfig:
     """BharatConnect (driver <-> passenger voice translation): Whisper ASR, Cloud Translation, Cloud TTS."""
 
@@ -123,6 +147,9 @@ class AssistantConfig:
     # In-car speech: "translate" turns any of the 22 languages straight into English, the language the on-device
     # command and assistant models read best (Sarvam still reports which language was spoken).
     sarvam_incar_mode: str = field(default_factory=lambda: _env("BD_SARVAM_INCAR_MODE", "translate"))
+    # In-car speech recognition: "cloud" (Sarvam, on-device when the cloud fails) or "local" (on-device only).
+    # The cockpit can switch it at run time (POST /asr-mode).
+    incar_asr: str = field(default_factory=lambda: _env("BD_INCAR_ASR", "cloud"))
     # "unknown" = auto-detect; or a BCP-47 code such as hi-IN, ta-IN, en-IN.
     sarvam_language: str = field(default_factory=lambda: _env("BD_SARVAM_STT_LANGUAGE", "unknown"))
     sarvam_timeout_s: float = field(default_factory=lambda: _env_float("BD_SARVAM_TIMEOUT_S", 8.0))
@@ -263,6 +290,7 @@ class AppConfig:
     sherpa: SherpaASRConfig = field(default_factory=SherpaASRConfig)
     runtime: RuntimeConfig = field(default_factory=RuntimeConfig)
     command_llm: CommandLLMConfig = field(default_factory=CommandLLMConfig)
+    car_llm: CarLLMConfig = field(default_factory=CarLLMConfig)
     bharat: BharatConfig = field(default_factory=BharatConfig)
     speaker: SpeakerIDConfig = field(default_factory=SpeakerIDConfig)
     assistant: AssistantConfig = field(default_factory=AssistantConfig)

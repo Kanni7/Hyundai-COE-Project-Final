@@ -6,7 +6,7 @@
 
 import type { Intent, ProfileId, RouteFailure, RouteInfo } from '../types';
 
-const rawApi = (import.meta.env.VITE_API_URL as string | undefined)?.trim();
+const rawApi = (import.meta.env?.VITE_API_URL as string | undefined)?.trim(); // env is undefined in node tests
 export const API = rawApi ? rawApi.replace(/\/+$/, '') : '/api';
 const TIMEOUT_MS = 4000;
 const TRANSCRIBE_TIMEOUT_MS = 30000; // CPU speech recognition takes a few seconds per utterance
@@ -19,6 +19,14 @@ export interface BackendHealth {
   asr_ready: boolean;
   /** The command LLM (fallback interpreter) is loaded. */
   llm_ready?: boolean;
+  /** MYRA car architecture: the car LLM on this computer's GPU reads every transcript. */
+  car_llm?: string | null;
+  car_llm_ready?: boolean;
+  car_llm_error?: string | null;
+  /** In-car speech recognition: Sarvam in the cloud, or on-device only. */
+  asr_mode?: 'cloud' | 'local' | null;
+  /** The backend has a Sarvam key, so cloud recognition can be picked. */
+  cloud_asr?: boolean;
   vehicle: string;
   mock: boolean;
 }
@@ -156,6 +164,10 @@ export interface AssistantReply {
   confidence: number;
 }
 
+/** The car LLM's answer: validated cockpit commands, or a short spoken reply when nothing is a car command. */
+export interface CarUnderstanding { commands: Intent[]; reply: string; latency_s: number; model: string }
+
+const UNDERSTAND_TIMEOUT_MS = 15000; // ~0.5 s on the GPU; the backend gives up after 15 s
 const LOCAL_AI_TIMEOUT_MS = 30000; // Gemma 3 1B on the car's CPU: ~1 s on a laptop, a few s on a car chip
 const ROUTE_TIMEOUT_MS = 10000; // Google Routes (backend timeout 6 s)
 const CLOUD_TRANSCRIBE_TIMEOUT_MS = 30000; // Sarvam (with one retry), or the on-device fallback
@@ -177,6 +189,20 @@ export const backend = {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, state }),
     }, CLOUD_INTERPRET_TIMEOUT_MS),
   reset: () => call<{ ok: boolean }>('/reset', { method: 'POST' }),
+  understand: (text: string, state: object) =>
+    call<CarUnderstanding>('/car/understand', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, state }),
+    }, UNDERSTAND_TIMEOUT_MS),
+  setAsrMode: (mode: 'cloud' | 'local') =>
+    call<{ asr_mode: 'cloud' | 'local'; asr: string }>('/asr-mode', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode }),
+    }, TRANSCRIBE_TIMEOUT_MS), // switching to local loads the on-device model
+  /** Driver profiles saved on the backend's disk, beside the voiceprints. */
+  profiles: () => call<{ profiles: Record<string, unknown> }>('/profiles'),
+  saveProfiles: (profiles: Record<string, unknown>) =>
+    call<{ profiles: Record<string, unknown> }>('/profiles', {
+      method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ profiles }),
+    }),
   packs: () => call<PackStatus>('/packs'),
   downloadPack: (id: string) => call<PackStatus>(`/packs/${encodeURIComponent(id)}/download`, { method: 'POST' }),
   deletePack: (id: string) => call<PackStatus>(`/packs/${encodeURIComponent(id)}`, { method: 'DELETE' }),

@@ -4,6 +4,7 @@
 
 import { useSyncExternalStore } from 'react';
 import type { AmbientColor, DriveMode, ProfileId } from '../types';
+import { backend } from './backend';
 
 export interface Profile {
   id: ProfileId;
@@ -51,15 +52,17 @@ function _load(): Record<string, Profile> {
 }
 
 function _save(store: Record<string, Profile>) {
+  const toSave: Record<string, Profile> = {};
+  for (const [id, p] of Object.entries(store)) {
+    if (id !== 'default') toSave[id] = p;
+  }
   try {
-    const toSave: Record<string, Profile> = {};
-    for (const [id, p] of Object.entries(store)) {
-      if (id !== 'default') toSave[id] = p;
-    }
     localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
   } catch {
     /* localStorage full or blocked */
   }
+  // The backend keeps them on disk beside the voiceprints (survives a restart, a cleared browser, another port).
+  void backend.saveProfiles(toSave).catch(() => {});
 }
 
 /** Live profile registry: always has 'default', plus user-created profiles. */
@@ -73,6 +76,19 @@ export function onProfilesChange(fn: () => void) {
   return () => { _listeners.delete(fn); };
 }
 function _notify() { _listeners.forEach((fn) => fn()); }
+
+/** Loads the profiles saved on the backend (the voiceprints' drivers) and merges in any only this browser has. */
+export async function syncProfiles(): Promise<void> {
+  const saved = (await backend.profiles()).profiles as Record<string, Profile>;
+  const merged = { ..._profiles };
+  for (const [id, p] of Object.entries(saved)) {
+    if (id !== 'default' && p && typeof p.name === 'string') merged[id] = { ...p, id };
+  }
+  _profiles = merged;
+  _profileIds = Object.keys(_profiles);
+  _save(_profiles);
+  _notify();
+}
 
 export function getProfiles(): Record<string, Profile> { return _profiles; }
 export function getProfileIds(): ProfileId[] { return _profileIds; }

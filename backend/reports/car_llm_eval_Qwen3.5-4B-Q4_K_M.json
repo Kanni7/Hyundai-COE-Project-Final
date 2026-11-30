@@ -1,0 +1,689 @@
+{
+ "model": "Qwen3.5-4B-Q4_K_M",
+ "n": 150,
+ "latency_s": {
+  "median": 0.542,
+  "p95": 0.921,
+  "max": 1.04
+ },
+ "llm": {
+  "all": {
+   "n": 150,
+   "exact_match": 0.8067,
+   "type_match": 0.9
+  },
+  "handwritten_unseen_phrasing": {
+   "n": 50,
+   "exact_match": 0.88,
+   "type_match": 0.92
+  },
+  "multi_command": {
+   "n": 58,
+   "exact_match": 0.7414,
+   "type_match": 0.9138
+  },
+  "nlu_v2": {
+   "n": 31,
+   "exact_match": 0.8065,
+   "type_match": 0.871
+  },
+  "no_command": {
+   "n": 11,
+   "exact_match": 0.8182,
+   "type_match": 0.8182
+  }
+ },
+ "replies": [
+  {
+   "q": "who invented the car?",
+   "commands": [],
+   "reply": "Karl Benz built the first practical petrol car in 1885.",
+   "s": 0.509
+  },
+  {
+   "q": "what is the capital of Australia?",
+   "commands": [],
+   "reply": "The capital of Australia is Canberra.",
+   "s": 0.348
+  },
+  {
+   "q": "tell me a joke",
+   "commands": [],
+   "reply": "I can't tell jokes, but I can check your car's fuel level, time, or speed if you'd like!",
+   "s": 0.666
+  }
+ ],
+ "errors": [
+  {
+   "text": "What can you do?",
+   "gold": [
+    {
+     "type": "help"
+    }
+   ],
+   "got": []
+  },
+  {
+   "text": "Play the previous track, set drive mode to normal, make it warmer, and turn on the ambient lights",
+   "gold": [
+    {
+     "type": "media.skip",
+     "dir": -1
+    },
+    {
+     "type": "drive.mode",
+     "mode": "normal"
+    },
+    {
+     "type": "climate.adjustTemp",
+     "delta": 2
+    },
+    {
+     "type": "ambient.power",
+     "on": true
+    }
+   ],
+   "got": [
+    {
+     "type": "media.skip",
+     "dir": -1
+    },
+    {
+     "type": "drive.mode",
+     "mode": "normal"
+    },
+    {
+     "type": "climate.adjustTemp",
+     "delta": 1
+    },
+    {
+     "type": "ambient.power",
+     "on": true
+    }
+   ]
+  },
+  {
+   "text": "The rain has stopped.",
+   "gold": [
+    {
+     "type": "wipers",
+     "mode": "off"
+    }
+   ],
+   "got": []
+  },
+  {
+   "text": "Cabin temperature, bro.",
+   "gold": [],
+   "got": [
+    {
+     "type": "query",
+     "topic": "temp"
+    }
+   ]
+  },
+  {
+   "text": "Hey, switch to normal mode, then listen, it's very hot, and also turn the blower down a little.",
+   "gold": [
+    {
+     "type": "drive.mode",
+     "mode": "normal"
+    },
+    {
+     "type": "climate.adjustTemp",
+     "delta": -2,
+     "feeling": "hot"
+    },
+    {
+     "type": "climate.fan",
+     "delta": -1
+    }
+   ],
+   "got": [
+    {
+     "type": "drive.mode",
+     "mode": "normal"
+    },
+    {
+     "type": "climate.adjustTemp",
+     "delta": -1
+    },
+    {
+     "type": "climate.fan",
+     "delta": -1
+    }
+   ]
+  },
+  {
+   "text": "Warm up the car.",
+   "gold": [
+    {
+     "type": "climate.adjustTemp",
+     "delta": 2
+    }
+   ],
+   "got": [
+    {
+     "type": "climate.setTemp",
+     "value": 22
+    },
+    {
+     "type": "climate.power",
+     "on": true
+    }
+   ]
+  },
+  {
+   "text": "What time is it now.",
+   "gold": [
+    {
+     "type": "query",
+     "topic": "time"
+    }
+   ],
+   "got": []
+  },
+  {
+   "text": "Set the AC to 22 degrees and make it warmer, the cabin is too cold.",
+   "gold": [
+    {
+     "type": "climate.setTemp",
+     "value": 22
+    },
+    {
+     "type": "climate.adjustTemp",
+     "delta": 2
+    }
+   ],
+   "got": [
+    {
+     "type": "climate.setTemp",
+     "value": 22
+    },
+    {
+     "type": "climate.adjustTemp",
+     "delta": 2,
+     "feeling": "cold"
+    }
+   ]
+  },
+  {
+   "text": "Play the next track and increase the volume",
+   "gold": [
+    {
+     "type": "media.skip",
+     "dir": 1
+    },
+    {
+     "type": "media.volume",
+     "delta": 8
+    }
+   ],
+   "got": [
+    {
+     "type": "media.skip",
+     "dir": 1
+    },
+    {
+     "type": "media.volume",
+     "delta": 4
+    }
+   ]
+  },
+  {
+   "text": "Please turn on the heater and warm up the cabin",
+   "gold": [
+    {
+     "type": "climate.adjustTemp",
+     "delta": 2
+    }
+   ],
+   "got": [
+    {
+     "type": "climate.power",
+     "on": true
+    },
+    {
+     "type": "climate.adjustTemp",
+     "delta": 2
+    }
+   ]
+  },
+  {
+   "text": "Turn the heater on and warm the cabin.",
+   "gold": [
+    {
+     "type": "climate.adjustTemp",
+     "delta": 2
+    }
+   ],
+   "got": [
+    {
+     "type": "climate.power",
+     "on": true
+    },
+    {
+     "type": "climate.adjustTemp",
+     "delta": 2
+    }
+   ]
+  },
+  {
+   "text": "When will we reach the nearest petrol pump?",
+   "gold": [
+    {
+     "type": "query",
+     "topic": "eta",
+     "destination": "nearest petrol pump"
+    }
+   ],
+   "got": [
+    {
+     "type": "query",
+     "topic": "toll",
+     "destination": "nearest petrol pump"
+    }
+   ]
+  },
+  {
+   "text": "Turn it up a little",
+   "gold": [],
+   "got": [
+    {
+     "type": "media.volume",
+     "delta": 2
+    }
+   ]
+  },
+  {
+   "text": "Hey, it's raining very hard.",
+   "gold": [
+    {
+     "type": "wipers",
+     "mode": "fast"
+    }
+   ],
+   "got": [
+    {
+     "type": "wipers",
+     "mode": "fast",
+     "rain": true
+    }
+   ]
+  },
+  {
+   "text": "Hey, switch off the air conditioning now, and set light colour number 3.",
+   "gold": [
+    {
+     "type": "climate.power",
+     "on": false
+    },
+    {
+     "type": "ambient.hue",
+     "hue": 2
+    }
+   ],
+   "got": [
+    {
+     "type": "climate.power",
+     "on": false
+    },
+    {
+     "type": "ambient.color",
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "text": "Hey, the volume is very low, and turn off the interior light.",
+   "gold": [
+    {
+     "type": "media.volume",
+     "delta": 8
+    },
+    {
+     "type": "lights.cabin",
+     "on": false
+    }
+   ],
+   "got": [
+    {
+     "type": "media.volume",
+     "delta": 4
+    },
+    {
+     "type": "lights.cabin",
+     "on": false
+    }
+   ]
+  },
+  {
+   "text": "It’s very cold, the sound is too low, please increase it and navigate to India Gate now.",
+   "gold": [
+    {
+     "type": "climate.adjustTemp",
+     "delta": 2,
+     "feeling": "cold"
+    },
+    {
+     "type": "media.volume",
+     "delta": 8
+    },
+    {
+     "type": "nav.start",
+     "destination": "india gate"
+    }
+   ],
+   "got": [
+    {
+     "type": "climate.adjustTemp",
+     "delta": 2,
+     "feeling": "cold"
+    },
+    {
+     "type": "media.volume",
+     "delta": 4
+    },
+    {
+     "type": "nav.start",
+     "destination": "india gate"
+    }
+   ]
+  },
+  {
+   "text": "Make it cooler.",
+   "gold": [
+    {
+     "type": "climate.adjustTemp",
+     "delta": -2,
+     "feeling": "hot"
+    }
+   ],
+   "got": [
+    {
+     "type": "climate.adjustTemp",
+     "delta": -2
+    }
+   ]
+  },
+  {
+   "text": "Play the next track, ask for the estimated arrival time, and set the fan to full",
+   "gold": [
+    {
+     "type": "media.skip",
+     "dir": 1
+    },
+    {
+     "type": "query",
+     "topic": "eta"
+    },
+    {
+     "type": "climate.fan",
+     "delta": 3
+    }
+   ],
+   "got": [
+    {
+     "type": "media.skip",
+     "dir": 1
+    },
+    {
+     "type": "query",
+     "topic": "eta"
+    },
+    {
+     "type": "climate.fan",
+     "value": 7
+    }
+   ]
+  },
+  {
+   "text": "Cool the car quickly.",
+   "gold": [
+    {
+     "type": "climate.adjustTemp",
+     "delta": -2
+    }
+   ],
+   "got": [
+    {
+     "type": "climate.power",
+     "on": true
+    },
+    {
+     "type": "climate.fan",
+     "delta": 3
+    },
+    {
+     "type": "climate.adjustTemp",
+     "delta": -3
+    }
+   ]
+  },
+  {
+   "text": "Why is it so cold? I'm shivering. Set the cabin to 25 degrees quickly.",
+   "gold": [
+    {
+     "type": "climate.adjustTemp",
+     "delta": 2,
+     "feeling": "cold"
+    },
+    {
+     "type": "climate.setTemp",
+     "value": 25
+    }
+   ],
+   "got": [
+    {
+     "type": "climate.setTemp",
+     "value": 25
+    }
+   ]
+  },
+  {
+   "text": "Set ambient colour to lavender, skip to the next song, and let outside air in.",
+   "gold": [
+    {
+     "type": "ambient.color",
+     "color": "purple"
+    },
+    {
+     "type": "media.skip",
+     "dir": 1
+    },
+    {
+     "type": "climate.recirc",
+     "on": false
+    }
+   ],
+   "got": [
+    {
+     "type": "ambient.mode",
+     "mode": "static",
+     "color2": "purple"
+    },
+    {
+     "type": "media.skip",
+     "dir": 1
+    },
+    {
+     "type": "climate.recirc",
+     "on": false
+    }
+   ]
+  },
+  {
+   "text": "Lower the fan speed and play some cool music.",
+   "gold": [
+    {
+     "type": "climate.fan",
+     "delta": -1
+    },
+    {
+     "type": "media.play",
+     "radio": false
+    }
+   ],
+   "got": [
+    {
+     "type": "climate.fan",
+     "delta": -1
+    },
+    {
+     "type": "media.play",
+     "genre": "lofi",
+     "radio": false
+    }
+   ]
+  },
+  {
+   "text": "Turn off the air conditioning and turn the heater on to warm the cabin.",
+   "gold": [
+    {
+     "type": "climate.power",
+     "on": false
+    },
+    {
+     "type": "climate.adjustTemp",
+     "delta": 2
+    }
+   ],
+   "got": [
+    {
+     "type": "climate.power",
+     "on": false
+    },
+    {
+     "type": "climate.power",
+     "on": true
+    }
+   ]
+  },
+  {
+   "text": "Reduce the sound level quickly.",
+   "gold": [
+    {
+     "type": "media.volume",
+     "delta": -4
+    }
+   ],
+   "got": [
+    {
+     "type": "media.volume",
+     "delta": -8
+    }
+   ]
+  },
+  {
+   "text": "Okay, the volume is very loud now, otherwise play evergreen songs, and then put the phone away.",
+   "gold": [
+    {
+     "type": "media.volume",
+     "delta": -8
+    },
+    {
+     "type": "media.play",
+     "genre": "retro",
+     "radio": false
+    },
+    {
+     "type": "phone.end"
+    }
+   ],
+   "got": [
+    {
+     "type": "media.volume",
+     "delta": -8
+    },
+    {
+     "type": "media.play",
+     "genre": "retro",
+     "radio": false
+    }
+   ]
+  },
+  {
+   "text": "Turn off the climate control, increase the airflow a little, and navigate to the nearest charging station.",
+   "gold": [
+    {
+     "type": "climate.power",
+     "on": false
+    },
+    {
+     "type": "climate.fan",
+     "delta": 1
+    },
+    {
+     "type": "nav.start",
+     "destination": "charging station"
+    }
+   ],
+   "got": [
+    {
+     "type": "climate.power",
+     "on": false
+    },
+    {
+     "type": "climate.fan",
+     "delta": 1
+    },
+    {
+     "type": "nav.start",
+     "destination": "nearest charging station"
+    }
+   ]
+  },
+  {
+   "text": "Hey, turn on the red lights.",
+   "gold": [
+    {
+     "type": "ambient.color",
+     "color": "red"
+    }
+   ],
+   "got": [
+    {
+     "type": "ambient.power",
+     "on": true
+    },
+    {
+     "type": "ambient.color",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "text": "Set the light color to number 3, and also, play the next song, please, and then crack the window open.",
+   "gold": [
+    {
+     "type": "ambient.hue",
+     "hue": 2
+    },
+    {
+     "type": "media.skip",
+     "dir": 1
+    },
+    {
+     "type": "window",
+     "target": "driver",
+     "open": 40
+    }
+   ],
+   "got": [
+    {
+     "type": "ambient.hue",
+     "hue": 3
+    },
+    {
+     "type": "media.skip",
+     "dir": 1
+    },
+    {
+     "type": "window",
+     "target": "driver",
+     "open": 100
+    }
+   ]
+  }
+ ]
+}

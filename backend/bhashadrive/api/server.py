@@ -4,6 +4,7 @@ Every API route is served both at the root (test console, scripts) and under /ap
 """
 from __future__ import annotations
 
+import json
 import os
 import tempfile
 import threading
@@ -26,6 +27,7 @@ from ..audio.cloud_asr import CloudASR
 from ..bharat.languages import detected
 from ..local_ai.assistant import LocalAssistant, local_ai_router
 from ..local_ai.packs import PackManager, packs_router
+from ..local_ai.car_llm import CarLLM
 from ..config import FRONTEND_DIST, AppConfig
 
 STATIC = Path(__file__).with_name("static")
@@ -36,6 +38,18 @@ class TextIn(BaseModel):
     text: str = Field(max_length=500)
 
 
+class UnderstandIn(BaseModel):
+    text: str = Field(max_length=500)
+    state: dict = Field(default_factory=dict)
+
+
+class AsrModeIn(BaseModel):
+    mode: str = Field(pattern="^(cloud|local)$")
+
+
+MAX_PROFILES_BYTES = 64 * 1024
+
+
 class WindSettingsIn(BaseModel):
     enabled: bool = True
     strength: float = Field(default=0.75, ge=0.0, le=1.0)
@@ -44,13 +58,33 @@ class WindSettingsIn(BaseModel):
 
 def create_app(config: AppConfig | None = None, pipeline=None, legacy: bool = False, mock: bool = False,
                frontend_dir: Path | None = FRONTEND_DIST, command_llm=None, bharat=None, speaker=None,
-               assistant=None, entitlements=None, nav=None, packs=None) -> FastAPI:
+               assistant=None, entitlements=None, nav=None, packs=None, car_llm=None) -> FastAPI:
     config = config or AppConfig()
     cloud_mode = (
         mock
         or os.environ.get("RENDER") == "true"
         or os.environ.get("BD_CLOUD_ONLY", "").strip().lower() in {"1", "true", "yes", "on"}
     )
+    # MYRA car architecture: speech -> English in the cloud, then one LLM on this computer's GPU understands it.
+    # Started only for a real local run (tests inject `car_llm`); llama-server takes ~10-30 s to load, so it
+    # starts in the background and the cockpit uses its older on-device route until it is ready.
+    car = {"llm": car_llm, "error": None if car_llm else "not started"}
+    if car_llm is None and pipeline is None and not (mock or legacy or cloud_mode):
+        if config.car_llm.model_path.is_file():
+            car["error"] = "loading"
+
+            def _start_car_llm():
+                try:
+                    car["llm"] = CarLLM(config.car_llm)
+                    car["error"] = None
+                    print(f"[OK] Car LLM ready on the GPU: {car['llm'].name}")
+                except Exception as e:  # the cockpit keeps its older route
+                    car["error"] = str(e)
+                    print(f"[NOTE] Car LLM unavailable: {e}")
+
+            threading.Thread(target=_start_car_llm, daemon=True).start()
+        else:
+            car["error"] = f"model not found: {config.car_llm.model_path}"
     speaker = speaker or SpeakerID(config.speaker)  # model loads on first use
     bharat = bharat or BharatServices.from_config(config.bharat)  # services load lazily: free until used
     if command_llm is None:
@@ -72,7 +106,8 @@ def create_app(config: AppConfig | None = None, pipeline=None, legacy: bool = Fa
             except Exception as e:
                 print(f"[NOTE] Cloud Command LLM unavailable: {e}")
 
-        if command_llm is None and not (mock or legacy or cloud_mode):
+        # The car LLM also serves /interpret, so the small command LLM is only loaded without it.
+        if command_llm is None and not (mock or legacy or cloud_mode or car["error"] == "loading"):
             try:
                 from ..nlu.command_llm import CommandLLM
 
@@ -139,18 +174,54 @@ def create_app(config: AppConfig | None = None, pipeline=None, legacy: bool = Fa
         nlu = pipeline.model.version if is_v2 else getattr(pipeline.parser, "name", "?")
         return {"nlu": nlu, "asr": getattr(pipeline.asr, "name", None),
                 "asr_ready": pipeline.asr is not None and getattr(pipeline.asr, "ready", True),
-                "llm": getattr(command_llm, "name", None), "llm_ready": command_llm is not None,
+                "asr_mode": getattr(pipeline.asr, "mode", None),
+                "cloud_asr": bool(getattr(pipeline.asr, "cloud_ready", False)),
+                "llm": getattr(car["llm"] or command_llm, "name", None),
+                "llm_ready": car["llm"] is not None or command_llm is not None,
+                "car_llm": getattr(car["llm"], "name", None), "car_llm_ready": car["llm"] is not None,
+                "car_llm_error": car["error"],
                 "vehicle": pipeline.vehicle.name, "mock": str(nlu).startswith("fake")}
+
+    @api.post("/car/understand")
+    def car_understand(body: UnderstandIn):
+        """The car's brain (MYRA architecture): an English transcript + car state -> cockpit commands
+        (frontend `Intent` JSON, validated) and, when nothing is a car command, a short spoken reply."""
+        llm = car["llm"]
+        if llm is None:
+            raise HTTPException(503, {"code": "car_llm_unavailable", "message": f"Car LLM not ready ({car['error']})"})
+        try:
+            commands, reply, seconds = llm.interpret(body.text, body.state)
+        except Exception as e:  # llama-server died or timed out: the cockpit falls back to its older route
+            raise HTTPException(503, {"code": "car_llm_failed", "message": type(e).__name__})
+        print(f"[API /car/understand] {seconds:.2f}s '{body.text}' -> {commands} {reply!r}")
+        return {"commands": commands, "reply": reply, "latency_s": round(seconds, 3), "model": llm.name}
 
     @api.post("/interpret")
     def interpret(body: TextIn):
-        """Fallback understanding: any sentence -> cockpit commands (frontend `Intent` JSON), by the command LLM."""
+        """Any sentence -> cockpit commands (frontend `Intent` JSON): the car LLM, else the small command LLM."""
+        if car["llm"] is not None:
+            try:
+                intents, _, seconds = car["llm"].interpret(body.text)
+            except Exception as e:
+                raise HTTPException(503, {"code": "car_llm_failed", "message": type(e).__name__})
+            return {"intents": intents, "latency_s": round(seconds, 3), "model": car["llm"].name}
         if command_llm is None:
             raise HTTPException(503, "Command LLM not loaded")
         with lock:
             intents, seconds = command_llm.interpret(body.text)
         print(f"[API /interpret] {seconds:.2f}s '{body.text}' -> {intents}")
         return {"intents": intents, "latency_s": round(seconds, 3), "model": command_llm.name}
+
+    @api.post("/asr-mode")
+    def asr_mode(body: AsrModeIn):
+        """In-car speech recognition: "cloud" (Sarvam, speech -> English) or "local" (on-device only)."""
+        if not isinstance(pipeline.asr, CloudASR):
+            raise HTTPException(409, {"code": "no_switch", "message": "This recogniser has no cloud/local switch"})
+        if body.mode == "cloud" and not pipeline.asr.cloud_ready:
+            raise HTTPException(409, {"code": "no_cloud", "message": "SARVAM_API_KEY is not set"})
+        with lock:
+            pipeline.asr.set_mode(body.mode)
+        return {"asr_mode": pipeline.asr.mode, "asr": pipeline.asr.name}
 
     @api.post("/text")
     def text(body: TextIn):
@@ -295,6 +366,8 @@ def create_app(config: AppConfig | None = None, pipeline=None, legacy: bool = Fa
         print(f"[API /transcribe] {name} {res.latency_s}s status={res.status} asr={res.hypotheses or [asr_text]} -> refined={ranked}")
         return {"text": text, "hypotheses": ranked, "asr_text": asr_text, "asr_hypotheses": res.hypotheses,
                 "status": res.status, "error": res.error, "engine": name, "speaker": who,
+                # time the recogniser itself took (cloud speech-to-English or on-device)
+                "asr_ms": round((res.latency_s or 0) * 1000),
                 # the spoken language (our code, e.g. "ta"): the cockpit replies in it
                 "language": (detected(res.language).code if detected(res.language) else None)}
 
@@ -302,6 +375,32 @@ def create_app(config: AppConfig | None = None, pipeline=None, legacy: bool = Fa
         if not profile or len(profile) > 40:
             raise HTTPException(400, f"Invalid profile id: {profile!r}")
         return profile
+
+    # Driver profiles (name, body size, preferences) live beside the voiceprints on this computer, so enrolled
+    # voices still have their driver after a restart, whichever address the cockpit is opened from.
+    profiles_path = config.speaker.store_path.with_name("profiles.json")
+
+    @api.get("/profiles")
+    def get_profiles():
+        try:
+            return {"profiles": json.loads(profiles_path.read_text(encoding="utf-8"))}
+        except (OSError, ValueError):
+            return {"profiles": {}}
+
+    @api.put("/profiles")
+    def put_profiles(body: dict):
+        profiles = body.get("profiles")
+        if not isinstance(profiles, dict) or not all(
+                isinstance(k, str) and 0 < len(k) <= 40 and isinstance(v, dict) for k, v in profiles.items()):
+            raise HTTPException(400, "profiles must map profile ids to objects")
+        data = json.dumps(profiles, ensure_ascii=False)
+        if len(data.encode()) > MAX_PROFILES_BYTES:
+            raise HTTPException(413, "Too many profiles")
+        profiles_path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = profiles_path.with_suffix(".tmp")
+        tmp.write_text(data, encoding="utf-8")
+        tmp.replace(profiles_path)  # atomic: a crash mid-write never loses the saved profiles
+        return {"profiles": profiles}
 
     @api.get("/speaker")
     def speaker_status():

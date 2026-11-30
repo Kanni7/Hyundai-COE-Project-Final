@@ -4,7 +4,9 @@ Cloud (22 Indian languages + Indian/global English): Sarvam with the premium ass
 mode: `sarvam_incar_mode` (default `translate`) turns speech in any of the 22 languages into English, which the
 on-device command and assistant models read best; `language` says which language was spoken.
 
-On-device (no SARVAM_API_KEY, no network, tunnel, quota, any Sarvam error): sherpa-onnx Whisper
+`mode` "local" (set by the cockpit, POST /asr-mode) skips the cloud entirely: the demo's offline switch.
+
+On-device (mode "local", no SARVAM_API_KEY, no network, tunnel, quota, any Sarvam error): sherpa-onnx Whisper
 (SherpaASRConfig, default hi-hinglish-swift: a Whisper-base fine-tune on Hindi-English code-switched speech,
 INT8, ~205 MB RAM, ~0.5 s per command on 2 CPU threads). It writes code-mixed Hinglish in Latin script
 ("fan ki speed thodi kam kar do"). It is loaded at start when there is no key, otherwise on the first cloud
@@ -43,10 +45,19 @@ class CloudASR(SpeechRecognizer):
         self._local: SpeechRecognizer | None = None
         self._local_error: str | None = None
         self._lock = threading.Lock()
-        if self.cloud_ready:
+        self.mode = "local" if self.config.assistant.incar_asr == "local" else "cloud"
+        if self.cloud_ready and self.mode == "cloud":
             self.sarvam.keep_warm()
         else:
             self._load_local()
+
+    def set_mode(self, mode: str) -> None:
+        """"cloud" or "local". Switching to local loads the on-device model now, so the next command is not slow."""
+        if mode not in ("cloud", "local"):
+            raise ValueError(f"unknown ASR mode {mode!r}")
+        self.mode = mode
+        local = self._load_local() if mode == "local" else None
+        self.name = local.name if local is not None else self.cloud_name
 
     @property
     def cloud_ready(self) -> bool:
@@ -78,8 +89,8 @@ class CloudASR(SpeechRecognizer):
         return self._local
 
     def transcribe_array(self, audio: np.ndarray, sample_rate: int = TARGET_SR) -> ASRResult:
-        why = "SARVAM_API_KEY is not set"
-        if self.cloud_ready:
+        why = "on-device mode" if self.mode == "local" else "SARVAM_API_KEY is not set"
+        if self.cloud_ready and self.mode == "cloud":
             cloud_audio = self.preprocess_audio(audio) if sample_rate == TARGET_SR else audio
             try:
                 t = self.sarvam.transcribe(cloud_audio, sample_rate)
@@ -89,7 +100,8 @@ class CloudASR(SpeechRecognizer):
                                  raw_detected_language=t.language, duration_s=t.audio_s, latency_s=t.latency_s,
                                  status="ok" if t.text else "silence")
             except ProviderError as e:
-                why = f"cloud speech recognition failed ({e.kind})"
+                why = f"cloud speech recognition failed ({e.kind}: {e.message})"
+                print(f"[ASR] Sarvam failed: {e}", flush=True)
         pack = self._pack_asr()
         if pack is not None:
             return self._transcribe_pack(pack, audio, sample_rate, why)

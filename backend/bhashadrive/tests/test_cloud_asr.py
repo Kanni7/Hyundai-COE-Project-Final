@@ -110,3 +110,10 @@ def test_offline_uses_the_drivers_language_pack_and_translates_to_english(tmp_pa
     assert res.text == "reduce the AC a little" and "network" in res.raw_detected_language
     packs.active_language = "hi"  # built into the Hinglish model: no pack
     assert asr.transcribe_array(AUDIO).text == "wrong model"
+
+
+def test_local_mode_skips_the_cloud():
+    asr = _asr(lambda r: httpx.Response(200, json={"transcript": "from the cloud", "language_code": "en-IN"}))
+    asr.set_mode("local")
+    res = asr.transcribe_array(AUDIO)
+    assert res.text == "volume badha do" and "on-device mode" in res.raw_detected_language

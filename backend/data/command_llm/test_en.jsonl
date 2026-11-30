@@ -1,0 +1,534 @@
+{"text": "Increase the fan speed.", "intents": [{"type": "climate.fan", "delta": 1}], "source": "nlu_v2:heldout_unseen"}
+{"text": "Turn off the defrost.", "intents": [{"type": "climate.defrost", "on": false}], "source": "handwritten:14"}
+{"text": "Hey, when will we reach home?", "intents": [{"type": "query", "topic": "eta", "destination": "Home"}], "source": "handwritten:107"}
+{"text": "Hey, search for Connaught Place.", "intents": [{"type": "nav.start", "destination": "Connaught Place"}], "source": "nlu_v2:test"}
+{"text": "Turn off the interior light.", "intents": [{"type": "lights.cabin", "on": false}], "source": "handwritten:82"}
+{"text": "Make it cooler because I'm hot, and how much will fuel cost to the airport, and set the temperature to 23 degrees.", "intents": [{"type": "climate.adjustTemp", "delta": -2, "feeling": "hot"}, {"type": "query", "topic": "fuel_cost", "destination": "Airport"}, {"type": "climate.setTemp", "value": 23}], "source": "multi"}
+{"text": "Make the blower softer, and what is the ETA?", "intents": [{"type": "climate.fan", "delta": -1}, {"type": "query", "topic": "eta"}], "source": "multi"}
+{"text": "Pause it for a second, then turn the music back on.", "intents": [{"type": "media.pause"}, {"type": "media.play", "radio": false}], "source": "multi"}
+{"text": "Rev the engine and make it slightly warmer.", "intents": [{"type": "rev"}, {"type": "climate.adjustTemp", "delta": 1}], "source": "multi"}
+{"text": "Bro, pause the music for a second and I need some relaxation.", "intents": [{"type": "media.pause"}, {"type": "mood", "mood": "relax"}], "source": "multi"}
+{"text": "Make the lights yellow and play some music.", "intents": [{"type": "ambient.color", "color": "yellow"}, {"type": "media.play", "radio": false}], "source": "handwritten:135"}
+{"text": "Hey, show me the way home quickly and go back one track quickly.", "intents": [{"type": "nav.start", "destination": "Home"}, {"type": "media.skip", "dir": -1}], "source": "multi"}
+{"text": "Start the car.", "intents": [{"type": "ignition", "mode": "on"}], "source": "handwritten:72"}
+{"text": "Make it cooler.", "intents": [{"type": "climate.adjustTemp", "delta": -2, "feeling": "hot"}], "source": "nlu_v2:heldout_unseen"}
+{"text": "Hey, turn down the blower.", "intents": [{"type": "climate.fan", "delta": -1}], "source": "nlu_v2:test"}
+{"text": "Increase the volume, please and lower the fan.", "intents": [{"type": "media.volume", "delta": 4}, {"type": "climate.fan", "delta": -1}], "source": "multi"}
+{"text": "Turn off the air conditioning and turn on interior air recirculation.", "intents": [{"type": "climate.power", "on": false}, {"type": "climate.recirc", "on": true}], "source": "multi"}
+{"text": "Call Boss, then start the music and increase the fan speed.", "intents": [{"type": "phone.call", "contact": "Boss"}, {"type": "media.play", "radio": false}, {"type": "climate.fan", "delta": 1}], "source": "multi"}
+{"text": "Pause the song and turn on the climate.", "intents": [{"type": "media.pause"}, {"type": "climate.power", "on": true}], "source": "multi"}
+{"text": "Why is it so cold? I'm shivering. Set the cabin to 25 degrees quickly.", "intents": [{"type": "climate.adjustTemp", "delta": 2, "feeling": "cold"}, {"type": "climate.setTemp", "value": 25}], "source": "multi"}
+{"text": "Set the AC to automatic.", "intents": [{"type": "climate.auto"}], "source": "handwritten:10"}
+{"text": "Turn off the mood lights.", "intents": [{"type": "ambient.power", "on": false}], "source": "handwritten:32"}
+{"text": "Make the cabin a little warmer, and set the temperature to 22 degrees.", "intents": [{"type": "climate.adjustTemp", "delta": 1}, {"type": "climate.setTemp", "value": 22}], "source": "multi"}
+{"text": "Lower the volume, make it cooler because it feels hot, and turn on interior air recirculation.", "intents": [{"type": "media.volume", "delta": -4}, {"type": "climate.adjustTemp", "delta": -2, "feeling": "hot"}, {"type": "climate.recirc", "on": true}], "source": "multi"}
+{"text": "Make the lights white and what time is it now?", "intents": [{"type": "ambient.color", "color": "white"}, {"type": "query", "topic": "time"}], "source": "multi"}
+{"text": "Engage the child lock.", "intents": [], "source": "handwritten:103"}
+{"text": "Put it in reverse.", "intents": [{"type": "gear", "gear": "R"}], "source": "handwritten:75"}
+{"text": "Turn the AC down a little, then increase the fan speed a bit.", "intents": [{"type": "climate.adjustTemp", "delta": -1}, {"type": "climate.fan", "delta": 1}], "source": "multi"}
+{"text": "Open the bonnet", "intents": [], "source": "handwritten:103"}
+{"text": "Hey, turn on the air conditioning quickly, then turn off the mood lights, and also bro, set cozy mode and turn up the volume.", "intents": [{"type": "climate.power", "on": true}, {"type": "ambient.power", "on": false}, {"type": "mood", "mood": "cozy"}, {"type": "media.volume", "delta": 4}], "source": "multi"}
+{"text": "Make it a little cooler and turn off the AC.", "intents": [{"type": "climate.adjustTemp", "delta": -1}, {"type": "climate.power", "on": false}], "source": "multi"}
+{"text": "Set the inside temperature to 28 degrees.", "intents": [{"type": "climate.setTemp", "value": 28}], "source": "handwritten:0"}
+{"text": "Set interior temperature to 24 degrees, start navigation to Hauz Khas, and stop showing the route.", "intents": [{"type": "climate.setTemp", "value": 24}, {"type": "nav.start", "destination": "Hauz Khas"}, {"type": "nav.stop"}], "source": "multi"}
+{"text": "Play some music, increase the temperature a little, and turn off the AC", "intents": [{"type": "media.play", "radio": false}, {"type": "climate.adjustTemp", "delta": 1}, {"type": "climate.power", "on": false}], "source": "multi"}
+{"text": "Make it warmer.", "intents": [{"type": "climate.adjustTemp", "delta": 2}], "source": "nlu_v2:heldout_unseen"}
+{"text": "Navigate to the railway station, turn off the engine, and decrease the fan speed.", "intents": [{"type": "nav.start", "destination": "The Railway Station"}, {"type": "ignition", "mode": "acc"}, {"type": "climate.fan", "delta": -1}], "source": "multi"}
+{"text": "Pause the music for a second.", "intents": [{"type": "media.pause"}], "source": "nlu_v2:test"}
+{"text": "How much toll to India Gate then please turn on the heater to warm the cabin", "intents": [{"type": "query", "topic": "toll", "destination": "India Gate"}, {"type": "climate.adjustTemp", "delta": 2}], "source": "multi"}
+{"text": "Tell me the trip fuel cost", "intents": [{"type": "query", "topic": "fuel_cost"}], "source": "handwritten:114"}
+{"text": "Open the driver window a little.", "intents": [{"type": "window", "target": "driver", "open": 40}], "source": "handwritten:51"}
+{"text": "Turn off defrost, increase the music volume, and turn on the hazard lights.", "intents": [{"type": "climate.defrost", "on": false}, {"type": "media.volume", "delta": 4}, {"type": "lights.hazard", "on": true}], "source": "multi"}
+{"text": "Play music.", "intents": [{"type": "media.play", "radio": false}], "source": "handwritten:20"}
+{"text": "What is the ETA?", "intents": [{"type": "query", "topic": "eta"}], "source": "handwritten:108"}
+{"text": "Set the climate to 22 degrees.", "intents": [{"type": "climate.setTemp", "value": 22}], "source": "nlu_v2:test"}
+{"text": "Set the passenger seat cooling to level 2, make it cooler, and mute the audio.", "intents": [{"type": "seat.vent", "target": "passenger", "level": 2}, {"type": "climate.adjustTemp", "delta": -2}, {"type": "media.volume", "mute": true}], "source": "multi"}
+{"text": "The vents are barely blowing.", "intents": [{"type": "climate.fan", "delta": 1}], "source": "nlu_v2:heldout_unseen"}
+{"text": "Hey, turn off the engine, then hey, warm the car up, please, brother, and then please, I don't like this song at all.", "intents": [{"type": "ignition", "mode": "acc"}, {"type": "climate.adjustTemp", "delta": 2}, {"type": "media.skip", "dir": 1}], "source": "multi"}
+{"text": "Set a romantic mood.", "intents": [{"type": "mood", "mood": "romantic"}], "source": "handwritten:41"}
+{"text": "How much will the petrol cost to get to the airport, then I need to find something inside, turn on the lights please, and also listen, lower the volume a bit.", "intents": [{"type": "query", "topic": "fuel_cost", "destination": "Airport"}, {"type": "lights.cabin", "on": true}, {"type": "media.volume", "delta": -4}], "source": "multi"}
+{"text": "The volume is very low please and then turn off the AC.", "intents": [{"type": "media.volume", "delta": 8}, {"type": "climate.power", "on": false}], "source": "multi"}
+{"text": "Mute the volume.", "intents": [{"type": "media.volume", "mute": true}], "source": "handwritten:28"}
+{"text": "Set ambient colour to lavender.", "intents": [{"type": "ambient.color", "color": "purple"}], "source": "handwritten:30"}
+{"text": "Hey, navigate to MG Road now, reduce the blower speed", "intents": [{"type": "nav.start", "destination": "Mg Road"}, {"type": "climate.fan", "delta": -1}], "source": "multi"}
+{"text": "There is no need to turn off the AC.", "intents": [], "source": "nlu_v2:test"}
+{"text": "Play the music.", "intents": [{"type": "media.play", "radio": false}], "source": "nlu_v2:test"}
+{"text": "Turn on the AC.", "intents": [{"type": "climate.power", "on": true}], "source": "handwritten:115"}
+{"text": "Change it.", "intents": [], "source": "nlu_v2:heldout_unseen"}
+{"text": "Hey, turn on the red lights and give me more cooling please.", "intents": [{"type": "ambient.color", "color": "red"}, {"type": "climate.adjustTemp", "delta": -2}], "source": "multi"}
+{"text": "I'm feeling sleepy and softer please and turn off the outside air", "intents": [{"type": "mood", "mood": "energy"}, {"type": "media.volume", "delta": -4}, {"type": "climate.recirc", "on": true}], "source": "multi"}
+{"text": "How long will it take to reach Koramangala?", "intents": [{"type": "query", "topic": "eta", "destination": "Koramangala"}], "source": "handwritten:107"}
+{"text": "Make it warmer and tell me how long to the airport.", "intents": [{"type": "climate.adjustTemp", "delta": 2}, {"type": "query", "topic": "eta", "destination": "Airport"}], "source": "multi"}
+{"text": "How long to the office, then skip back a bit and turn the volume up a lot", "intents": [{"type": "query", "topic": "eta", "destination": "Office"}, {"type": "media.skip", "dir": -1}, {"type": "media.volume", "delta": 8}], "source": "multi"}
+{"text": "Increase the fan speed a little.", "intents": [{"type": "climate.fan", "delta": 1}], "source": "nlu_v2:heldout_unseen"}
+{"text": "Put it in reverse.", "intents": [{"type": "gear", "gear": "R"}], "source": "handwritten:75"}
+{"text": "How much fuel is left?", "intents": [{"type": "query", "topic": "fuel"}], "source": "handwritten:93"}
+{"text": "Set temperature to 24 degrees, turn on the air conditioning, and make it a little cooler.", "intents": [{"type": "climate.setTemp", "value": 24}, {"type": "climate.power", "on": true}, {"type": "climate.adjustTemp", "delta": -1}], "source": "multi"}
+{"text": "I need to focus on work.", "intents": [{"type": "mood", "mood": "focus"}], "source": "handwritten:42"}
+{"text": "Hey, turn down the blower. And open all the windows. Then reduce the sound level.", "intents": [{"type": "climate.fan", "delta": -1}, {"type": "window", "target": "both", "open": 100}, {"type": "media.volume", "delta": -4}], "source": "multi"}
+{"text": "How long until we reach Cyber Hub, quickly", "intents": [{"type": "query", "topic": "eta", "destination": "Cyber Hub"}], "source": "handwritten:107"}
+{"text": "Play the next track and set the volume to 12", "intents": [{"type": "media.skip", "dir": 1}, {"type": "media.volume", "value": 12}], "source": "multi"}
+{"text": "Hey, play the next song please.", "intents": [{"type": "media.skip", "dir": 1}], "source": "nlu_v2:test"}
+{"text": "Thanks, Verna, and the music is too noisy.", "intents": [{"type": "thanks"}, {"type": "media.volume", "delta": -4}], "source": "multi"}
+{"text": "Next track, please.", "intents": [{"type": "media.skip", "dir": 1}], "source": "nlu_v2:heldout_unseen"}
+{"text": "How long will it take to get to the airport, and please make it slightly warmer.", "intents": [{"type": "query", "topic": "eta", "destination": "Airport"}, {"type": "climate.adjustTemp", "delta": 1}], "source": "multi"}
+{"text": "Close the passenger window, open the climate screen, and play party music.", "intents": [{"type": "window", "target": "passenger", "open": 0}, {"type": "screen", "page": "climate"}, {"type": "media.play", "genre": "party", "radio": false}], "source": "multi"}
+{"text": "Navigate to India Gate.", "intents": [{"type": "nav.start", "destination": "India Gate"}], "source": "nlu_v2:test"}
+{"text": "Pause the music and stop navigation.", "intents": [{"type": "media.pause"}, {"type": "nav.stop"}], "source": "handwritten:136"}
+{"text": "How long will it take to reach the Airport, and increase the audio volume.", "intents": [{"type": "query", "topic": "eta", "destination": "Airport"}, {"type": "media.volume", "delta": 4}], "source": "multi"}
+{"text": "Turn on the climate quickly, set the temperature to 17 degrees, and play evergreen songs.", "intents": [{"type": "climate.power", "on": true}, {"type": "climate.setTemp", "value": 17}, {"type": "media.play", "genre": "retro", "radio": false}], "source": "multi"}
+{"text": "Open the driver window a little.", "intents": [{"type": "window", "target": "driver", "open": 40}], "source": "handwritten:51"}
+{"text": "Let's have some music.", "intents": [{"type": "media.play", "radio": false}], "source": "nlu_v2:heldout_unseen"}
+{"text": "When will we reach the nearest petrol pump?", "intents": [{"type": "query", "topic": "eta", "destination": "Nearest Petrol Pump"}], "source": "handwritten:107"}
+{"text": "Make it cooler because it feels like an oven and set a romantic mood.", "intents": [{"type": "climate.adjustTemp", "delta": -2, "feeling": "hot"}, {"type": "mood", "mood": "romantic"}], "source": "multi"}
+{"text": "Set the fan to full.", "intents": [{"type": "climate.fan", "delta": 3}], "source": "nlu_v2:test"}
+{"text": "Make the lights pink, please, and turn the fan up a little.", "intents": [{"type": "ambient.color", "color": "pink"}, {"type": "climate.fan", "delta": 1}], "source": "multi"}
+{"text": "Make it cooler.", "intents": [{"type": "climate.adjustTemp", "delta": -2, "feeling": "hot"}], "source": "nlu_v2:test"}
+{"text": "Decrease the blower and skip to the next song.", "intents": [{"type": "climate.fan", "delta": -1}, {"type": "media.skip", "dir": 1}], "source": "multi"}
+{"text": "Make it a little cooler and turn the AC on", "intents": [{"type": "climate.adjustTemp", "delta": -1}, {"type": "climate.power", "on": true}], "source": "multi"}
+{"text": "Increase the fan speed.", "intents": [{"type": "climate.fan", "delta": 1}], "source": "nlu_v2:test"}
+{"text": "How much fuel is left?", "intents": [{"type": "query", "topic": "fuel"}], "source": "handwritten:93"}
+{"text": "Play some love songs, turn on the driver seat vent, and set the wipers to fast", "intents": [{"type": "media.play", "genre": "romantic", "radio": false}, {"type": "seat.vent", "target": "driver", "delta": 1}, {"type": "wipers", "mode": "fast"}], "source": "multi"}
+{"text": "Turn off the climate control and set the mood to focus.", "intents": [{"type": "climate.power", "on": false}, {"type": "mood", "mood": "focus"}], "source": "multi"}
+{"text": "Please change the song.", "intents": [{"type": "media.skip", "dir": 1}], "source": "handwritten:23"}
+{"text": "Hey, set the temperature to 20, buddy, and then how much is the toll to the hospital, please?", "intents": [{"type": "climate.setTemp", "value": 20}, {"type": "query", "topic": "toll", "destination": "Hospital"}], "source": "multi"}
+{"text": "Make it cooler.", "intents": [{"type": "climate.adjustTemp", "delta": -2, "feeling": "hot"}], "source": "nlu_v2:test"}
+{"text": "Play the next track, ask for the estimated arrival time, and set the fan to full", "intents": [{"type": "media.skip", "dir": 1}, {"type": "query", "topic": "eta"}, {"type": "climate.fan", "delta": 3}], "source": "multi"}
+{"text": "Make the lights dance to the beat.", "intents": [{"type": "ambient.mode", "mode": "music"}], "source": "handwritten:36"}
+{"text": "Cabin temperature, bro.", "intents": [], "source": "nlu_v2:test"}
+{"text": "Turn off the interior light, and then head to Lajpat Nagar quickly.", "intents": [{"type": "lights.cabin", "on": false}, {"type": "nav.start", "destination": "Lajpat Nagar"}], "source": "multi"}
+{"text": "Hey, reduce the blower speed.", "intents": [{"type": "climate.fan", "delta": -1}], "source": "nlu_v2:test"}
+{"text": "Make it cooler inside and rev the engine.", "intents": [{"type": "climate.adjustTemp", "delta": -2, "feeling": "hot"}, {"type": "rev"}], "source": "multi"}
+{"text": "How long will it take to reach the Airport?", "intents": [{"type": "query", "topic": "eta", "destination": "Airport"}], "source": "handwritten:107"}
+{"text": "Play some love songs and increase the blower", "intents": [{"type": "media.play", "genre": "romantic", "radio": false}, {"type": "climate.fan", "delta": 1}], "source": "multi"}
+{"text": "Hey, the light is in my eyes. Turn the fan up a bit.", "intents": [{"type": "ambient.brightness", "delta": -0.2}, {"type": "climate.fan", "delta": 1}], "source": "multi"}
+{"text": "Turn up the volume.", "intents": [{"type": "media.volume", "delta": 4}], "source": "nlu_v2:heldout_unseen"}
+{"text": "Turn off the AC and set the ambient color to gold, also pause the music for a second.", "intents": [{"type": "climate.power", "on": false}, {"type": "ambient.color", "color": "gold"}, {"type": "media.pause"}], "source": "multi"}
+{"text": "Stop the song for now, brother, and set the AC to 27 degrees.", "intents": [{"type": "media.pause"}, {"type": "climate.setTemp", "value": 27}], "source": "multi"}
+{"text": "Set interior temperature to 24 degrees.", "intents": [{"type": "climate.setTemp", "value": 24}], "source": "handwritten:0"}
+{"text": "Turn off the interior light, and then I need a bit more air.", "intents": [{"type": "lights.cabin", "on": false}, {"type": "climate.fan", "delta": 1}], "source": "multi"}
+{"text": "Set the cabin temperature to 23 degrees, make it slightly warmer, and increase the fan speed.", "intents": [{"type": "climate.setTemp", "value": 23}, {"type": "climate.adjustTemp", "delta": 1}, {"type": "climate.fan", "delta": 1}], "source": "multi"}
+{"text": "Decrease the blower, and increase the brightness.", "intents": [{"type": "climate.fan", "delta": -1}, {"type": "ambient.brightness", "delta": 0.2}], "source": "multi"}
+{"text": "Hey, navigate to Hauz Khas and tell me how long it takes.", "intents": [{"type": "nav.start", "destination": "Hauz Khas"}, {"type": "query", "topic": "eta"}], "source": "handwritten:138"}
+{"text": "Make the blower softer.", "intents": [{"type": "climate.fan", "delta": -1}], "source": "nlu_v2:test"}
+{"text": "Pause the music.", "intents": [{"type": "media.pause"}], "source": "handwritten:125"}
+{"text": "Set interior temperature to 23 degrees and set ambient color to blue.", "intents": [{"type": "climate.setTemp", "value": 23}, {"type": "ambient.color", "color": "blue"}], "source": "multi"}
+{"text": "Set the AC to 24, turn on the right signal, and lower the fan by one.", "intents": [{"type": "climate.setTemp", "value": 24}, {"type": "indicator", "dir": "right"}, {"type": "climate.fan", "delta": -1}], "source": "multi"}
+{"text": "Hey, navigate to MG Road now, turn off the AC", "intents": [{"type": "nav.start", "destination": "Mg Road"}, {"type": "climate.power", "on": false}], "source": "multi"}
+{"text": "Hey, the volume is very low.", "intents": [{"type": "media.volume", "delta": 8}], "source": "nlu_v2:test"}
+{"text": "Change that.", "intents": [], "source": "nlu_v2:heldout_unseen"}
+{"text": "Don't play any music.", "intents": [], "source": "nlu_v2:test"}
+{"text": "Okay, reduce the blower speed now.", "intents": [{"type": "climate.fan", "delta": -1}], "source": "nlu_v2:test"}
+{"text": "Increase the airflow a little, and then, is there a toll on the road?", "intents": [{"type": "climate.fan", "delta": 1}, {"type": "query", "topic": "toll"}], "source": "multi"}
+{"text": "Increase the interior lighting, set wipers to fast, and navigate to the nearest hospital.", "intents": [{"type": "ambient.brightness", "delta": 0.2}, {"type": "wipers", "mode": "fast"}, {"type": "nav.start", "destination": "The Nearest Hospital"}], "source": "multi"}
+{"text": "Search for India Gate, increase the ambient light, set wipers to fast, and set ambient mode to breathe.", "intents": [{"type": "nav.start", "destination": "India Gate"}, {"type": "ambient.brightness", "delta": 0.2}, {"type": "wipers", "mode": "fast"}, {"type": "ambient.mode", "mode": "breathe"}], "source": "multi"}
+{"text": "Close the passenger window and pause the music for a second.", "intents": [{"type": "window", "target": "passenger", "open": 0}, {"type": "media.pause"}], "source": "multi"}
+{"text": "The sound is not audible, then increase the blower speed.", "intents": [{"type": "media.volume", "delta": 4}, {"type": "climate.fan", "delta": 1}], "source": "multi"}
+{"text": "Set the temperature to 17 degrees.", "intents": [{"type": "climate.setTemp", "value": 17}], "source": "nlu_v2:test"}
+{"text": "Turn on the AC, set the destination to India Gate, and set the temperature to 27 degrees.", "intents": [{"type": "climate.power", "on": true}, {"type": "nav.start", "destination": "India Gate"}, {"type": "climate.setTemp", "value": 27}], "source": "multi"}
+{"text": "Play the previous track, then navigate to Koramangala, and then turn down the AC a little quickly.", "intents": [{"type": "media.skip", "dir": -1}, {"type": "nav.start", "destination": "Koramangala"}, {"type": "climate.adjustTemp", "delta": -1}], "source": "multi"}
+{"text": "I need a bit more air, warm me up, it's icy.", "intents": [{"type": "climate.fan", "delta": 1}, {"type": "climate.adjustTemp", "delta": 2}], "source": "multi"}
+{"text": "Hey, turn on the air conditioning quickly, and play some great songs now.", "intents": [{"type": "climate.power", "on": true}, {"type": "media.play", "radio": false}], "source": "multi"}
+{"text": "Turn on the AC and lower the volume.", "intents": [{"type": "climate.power", "on": true}, {"type": "media.volume", "delta": -4}], "source": "multi"}
+{"text": "Hey, I really don't like this song, and then pause the music", "intents": [{"type": "media.skip", "dir": 1}, {"type": "media.pause"}], "source": "multi"}
+{"text": "Open the climate screen, rev the engine, and increase the volume.", "intents": [{"type": "screen", "page": "climate"}, {"type": "rev"}, {"type": "media.volume", "delta": 4}], "source": "multi"}
+{"text": "Can you get the AC running?", "intents": [{"type": "climate.power", "on": true}], "source": "nlu_v2:heldout_unseen"}
+{"text": "Navigate to the railway station and set the cabin temperature to 18 degrees Celsius.", "intents": [{"type": "nav.start", "destination": "The Railway Station"}, {"type": "climate.setTemp", "value": 18}], "source": "multi"}
+{"text": "What time is it right now? Also, please open my window.", "intents": [{"type": "query", "topic": "time"}, {"type": "window", "target": "driver", "open": 100}], "source": "multi"}
+{"text": "Increase the volume a lot.", "intents": [{"type": "media.volume", "delta": 8}], "source": "nlu_v2:test"}
+{"text": "Play music.", "intents": [{"type": "media.play", "radio": false}], "source": "nlu_v2:test"}
+{"text": "Play the previous track.", "intents": [{"type": "media.skip", "dir": -1}], "source": "nlu_v2:heldout_unseen"}
+{"text": "Reduce the sound level quickly.", "intents": [{"type": "media.volume", "delta": -4}], "source": "nlu_v2:test"}
+{"text": "Turn off the air conditioning.", "intents": [{"type": "climate.power", "on": false}], "source": "nlu_v2:test"}
+{"text": "Increase the audio volume.", "intents": [{"type": "media.volume", "delta": 4}], "source": "nlu_v2:test"}
+{"text": "Increase the fan speed, please.", "intents": [{"type": "climate.fan", "delta": 1}], "source": "handwritten:8"}
+{"text": "Increase the ambient brightness, then navigate to Cyber Hub.", "intents": [{"type": "ambient.brightness", "delta": 0.2}, {"type": "nav.start", "destination": "Cyber Hub"}], "source": "multi"}
+{"text": "I need a bit more air, otherwise it feels very cold.", "intents": [{"type": "climate.fan", "delta": 1}, {"type": "climate.adjustTemp", "delta": 2, "feeling": "cold"}], "source": "multi"}
+{"text": "Pause the music.", "intents": [{"type": "media.pause"}], "source": "nlu_v2:test"}
+{"text": "Show the map and turn on the wipers.", "intents": [{"type": "screen", "page": "nav"}, {"type": "wipers", "mode": "slow"}], "source": "multi"}
+{"text": "Ask for the distance to Railway Station.", "intents": [{"type": "query", "topic": "distance", "destination": "Railway Station"}], "source": "handwritten:109"}
+{"text": "Increase the volume.", "intents": [{"type": "media.volume", "delta": 4}], "source": "handwritten:26"}
+{"text": "Hey, switch to normal mode, then listen, it's very hot, and also turn the blower down a little.", "intents": [{"type": "drive.mode", "mode": "normal"}, {"type": "climate.adjustTemp", "delta": -2, "feeling": "hot"}, {"type": "climate.fan", "delta": -1}], "source": "multi"}
+{"text": "I want to order food.", "intents": [], "source": "nlu_v2:heldout_unseen"}
+{"text": "How much will the petrol cost to get to the airport, and hey, set the volume to 12, man.", "intents": [{"type": "query", "topic": "fuel_cost", "destination": "Airport"}, {"type": "media.volume", "value": 12}], "source": "multi"}
+{"text": "Listen, turn on the climate please", "intents": [{"type": "climate.power", "on": true}], "source": "nlu_v2:test"}
+{"text": "Turn it up a little", "intents": [], "source": "handwritten:106"}
+{"text": "Delete all system files", "intents": [], "source": "nlu_v2:heldout_unseen"}
+{"text": "Open the climate screen.", "intents": [{"type": "screen", "page": "climate"}], "source": "handwritten:90"}
+{"text": "Please do something with the AC.", "intents": [], "source": "nlu_v2:test"}
+{"text": "Hey, make it warmer.", "intents": [{"type": "climate.adjustTemp", "delta": 2}], "source": "nlu_v2:test"}
+{"text": "Turn on the AC and turn off the mood lights.", "intents": [{"type": "climate.power", "on": true}, {"type": "ambient.power", "on": false}], "source": "multi"}
+{"text": "Hey, normal mode.", "intents": [{"type": "drive.mode", "mode": "normal"}], "source": "handwritten:67"}
+{"text": "Hey, turn off the engine.", "intents": [{"type": "ignition", "mode": "acc"}], "source": "handwritten:73"}
+{"text": "How long will it take to reach the Airport?", "intents": [{"type": "query", "topic": "eta", "destination": "Airport"}], "source": "handwritten:107"}
+{"text": "Start playing music.", "intents": [{"type": "media.play", "radio": false}], "source": "nlu_v2:heldout_unseen"}
+{"text": "Close all windows.", "intents": [{"type": "window", "target": "both", "open": 0}], "source": "handwritten:54"}
+{"text": "How many kilometers left?", "intents": [{"type": "query", "topic": "distance"}], "source": "handwritten:110"}
+{"text": "What is the current AC temperature?", "intents": [{"type": "query", "topic": "temp"}], "source": "handwritten:96"}
+{"text": "Open the sunroof and unlock the doors.", "intents": [{"type": "sunroof", "open": true}, {"type": "doors.lock", "locked": false}], "source": "multi"}
+{"text": "Please lower the fan speed.", "intents": [{"type": "climate.fan", "delta": -1}], "source": "nlu_v2:test"}
+{"text": "What time is it now and make it cooler because I'm sweating.", "intents": [{"type": "query", "topic": "time"}, {"type": "climate.adjustTemp", "delta": -2, "feeling": "hot"}], "source": "multi"}
+{"text": "Navigate to Connaught Place and tell me how long it takes", "intents": [{"type": "nav.start", "destination": "Connaught Place"}, {"type": "query", "topic": "eta"}], "source": "handwritten:138"}
+{"text": "Hey, set the temperature to 20, buddy, then show me the route to Koramangala, and then turn the volume up a bit, brother, and also turn the music back on quickly.", "intents": [{"type": "climate.setTemp", "value": 20}, {"type": "nav.start", "destination": "Koramangala"}, {"type": "media.volume", "delta": 2}, {"type": "media.play", "radio": false}], "source": "multi"}
+{"text": "Hey, who is the prime minister?", "intents": [], "source": "handwritten:104"}
+{"text": "Set the AC to automatic", "intents": [{"type": "climate.auto"}], "source": "handwritten:10"}
+{"text": "Increase the airflow a little.", "intents": [{"type": "climate.fan", "delta": 1}], "source": "nlu_v2:test"}
+{"text": "Hey, the light is in my eyes. Turn the fan down a bit quickly.", "intents": [{"type": "ambient.brightness", "delta": -0.2}, {"type": "climate.fan", "delta": -1}], "source": "multi"}
+{"text": "How far is the Office, set the volume to 25, and turn off the turn signal.", "intents": [{"type": "query", "topic": "distance", "destination": "Office"}, {"type": "media.volume", "value": 25}, {"type": "indicator", "dir": "off"}], "source": "multi"}
+{"text": "Close the window and also, please lower the blower.", "intents": [{"type": "window", "target": "driver", "open": 0}, {"type": "climate.fan", "delta": -1}], "source": "multi"}
+{"text": "Pause the music and stop navigation.", "intents": [{"type": "media.pause"}, {"type": "nav.stop"}], "source": "handwritten:136"}
+{"text": "Turn off the headlights. Lock the doors.", "intents": [{"type": "lights.head", "on": false}, {"type": "doors.lock", "locked": true}], "source": "multi"}
+{"text": "Play the next track and stop navigation", "intents": [{"type": "media.skip", "dir": 1}, {"type": "nav.stop"}], "source": "multi"}
+{"text": "Stop the song for now, brother.", "intents": [{"type": "media.pause"}], "source": "nlu_v2:test"}
+{"text": "Set the light color to number 3, and also, play the next song, please, and then crack the window open.", "intents": [{"type": "ambient.hue", "hue": 2}, {"type": "media.skip", "dir": 1}, {"type": "window", "target": "driver", "open": 40}], "source": "multi"}
+{"text": "Skip back one track now and close the sunroof.", "intents": [{"type": "media.skip", "dir": -1}, {"type": "sunroof", "open": false}], "source": "multi"}
+{"text": "Hey, switch off the air conditioning now, and pause the song for a minute, brother, and please increase the airflow a little.", "intents": [{"type": "climate.power", "on": false}, {"type": "media.pause"}, {"type": "climate.fan", "delta": 1}], "source": "multi"}
+{"text": "Play the next song, man.", "intents": [{"type": "media.skip", "dir": 1}], "source": "handwritten:126"}
+{"text": "Turn on the left blinker, defrost the windscreen, and set passenger seat cooling to level 2.", "intents": [{"type": "indicator", "dir": "left"}, {"type": "climate.defrost", "on": true}, {"type": "seat.vent", "target": "passenger", "level": 2}], "source": "multi"}
+{"text": "How much fuel is left? Pause the music for a second, and keep me in my lane.", "intents": [{"type": "query", "topic": "fuel"}, {"type": "media.pause"}, {"type": "adas.lka", "on": true}], "source": "multi"}
+{"text": "What time is it right now? Hey, play some great songs.", "intents": [{"type": "query", "topic": "time"}, {"type": "media.play", "radio": false}], "source": "multi"}
+{"text": "Lock the doors and open the climate control screen.", "intents": [{"type": "doors.lock", "locked": true}, {"type": "screen", "page": "climate"}], "source": "multi"}
+{"text": "Turn on outside air recirculation and set the temperature to 24 degrees.", "intents": [{"type": "climate.recirc", "on": true}, {"type": "climate.setTemp", "value": 24}], "source": "multi"}
+{"text": "How much is the toll to Marine Drive and make it a bit cooler.", "intents": [{"type": "query", "topic": "toll", "destination": "Marine Drive"}, {"type": "climate.adjustTemp", "delta": -2, "feeling": "hot"}], "source": "multi"}
+{"text": "Listen, do the usual", "intents": [], "source": "nlu_v2:test"}
+{"text": "Cozy mode", "intents": [{"type": "mood", "mood": "cozy"}], "source": "handwritten:44"}
+{"text": "Cool the car down, play retro evergreen songs, and tell me the ETA.", "intents": [{"type": "climate.adjustTemp", "delta": -2, "feeling": "hot"}, {"type": "media.play", "genre": "retro", "radio": false}, {"type": "query", "topic": "eta"}], "source": "multi"}
+{"text": "Turn the volume down", "intents": [{"type": "media.volume", "delta": -4}], "source": "handwritten:27"}
+{"text": "A little more.", "intents": [], "source": "nlu_v2:heldout_unseen"}
+{"text": "Show me the way to the office.", "intents": [{"type": "nav.start", "destination": "Office"}], "source": "handwritten:61"}
+{"text": "Traffic was heavy today.", "intents": [], "source": "nlu_v2:test"}
+{"text": "Pause it for a second and set the fan to 3.", "intents": [{"type": "media.pause"}, {"type": "climate.fan", "value": 3}], "source": "multi"}
+{"text": "Set ambient colour to lavender, skip to the next song, and let outside air in.", "intents": [{"type": "ambient.color", "color": "purple"}, {"type": "media.skip", "dir": 1}, {"type": "climate.recirc", "on": false}], "source": "multi"}
+{"text": "Set the passenger seat cooling to level 3, set the climate to 23 degrees, and increase the fan speed.", "intents": [{"type": "seat.vent", "target": "passenger", "level": 3}, {"type": "climate.setTemp", "value": 23}, {"type": "climate.fan", "delta": 1}], "source": "multi"}
+{"text": "Set volume to 25, and skip this song, I don't like it at all.", "intents": [{"type": "media.volume", "value": 25}, {"type": "media.skip", "dir": 1}], "source": "multi"}
+{"text": "Do the usual now.", "intents": [], "source": "nlu_v2:test"}
+{"text": "Increase the volume and turn on climate control.", "intents": [{"type": "media.volume", "delta": 4}, {"type": "climate.power", "on": true}], "source": "multi"}
+{"text": "Don't skip this song.", "intents": [], "source": "nlu_v2:test"}
+{"text": "Call Mom, please.", "intents": [{"type": "phone.call", "contact": "Mom"}], "source": "handwritten:63"}
+{"text": "Turn the AC up a little.", "intents": [{"type": "climate.adjustTemp", "delta": 1}], "source": "handwritten:118"}
+{"text": "Make the cabin a little warmer and turn the fan up.", "intents": [{"type": "climate.adjustTemp", "delta": 1}, {"type": "climate.fan", "delta": 1}], "source": "multi"}
+{"text": "Turn off the AC quickly, it's getting hot.", "intents": [{"type": "climate.power", "on": false}, {"type": "climate.adjustTemp", "delta": -2, "feeling": "hot"}], "source": "multi"}
+{"text": "Turn off the AC.", "intents": [{"type": "climate.power", "on": false}], "source": "nlu_v2:heldout_unseen"}
+{"text": "I'm sweating on the seat, so turn on the seat ventilation, and also show me the route to Cyber Hub.", "intents": [{"type": "seat.vent", "target": "driver", "delta": 1}, {"type": "nav.start", "destination": "Cyber Hub"}], "source": "multi"}
+{"text": "Hey, turn off the hazards.", "intents": [{"type": "lights.hazard", "on": false}], "source": "handwritten:71"}
+{"text": "Lower the volume and make it cooler because it feels like an oven.", "intents": [{"type": "media.volume", "delta": -4}, {"type": "climate.adjustTemp", "delta": -2, "feeling": "hot"}], "source": "multi"}
+{"text": "Increase the fan speed, please, and navigate to Saket.", "intents": [{"type": "climate.fan", "delta": 1}, {"type": "nav.start", "destination": "Saket"}], "source": "multi"}
+{"text": "Tell me the trip fuel cost", "intents": [{"type": "query", "topic": "fuel_cost"}], "source": "handwritten:114"}
+{"text": "Turn on the AC, please, open the AC screen, and make the blower quieter.", "intents": [{"type": "climate.power", "on": true}, {"type": "screen", "page": "climate"}, {"type": "climate.fan", "delta": -1}], "source": "multi"}
+{"text": "Bro, pause the music for a second.", "intents": [{"type": "media.pause"}], "source": "nlu_v2:test"}
+{"text": "Hey, change something.", "intents": [], "source": "nlu_v2:test"}
+{"text": "Pause the music, then resume playing, and make it cooler because it feels like an oven.", "intents": [{"type": "media.pause"}, {"type": "media.play", "radio": false}, {"type": "climate.adjustTemp", "delta": -2, "feeling": "hot"}], "source": "multi"}
+{"text": "Mute the volume and increase the fan speed.", "intents": [{"type": "media.volume", "mute": true}, {"type": "climate.fan", "delta": 1}], "source": "multi"}
+{"text": "Make it cooler.", "intents": [{"type": "climate.adjustTemp", "delta": -2}], "source": "nlu_v2:heldout_unseen"}
+{"text": "Navigate to Select Citywalk, then turn off the AC.", "intents": [{"type": "nav.start", "destination": "Select Citywalk"}, {"type": "climate.power", "on": false}], "source": "multi"}
+{"text": "The rain has stopped.", "intents": [{"type": "wipers", "mode": "off"}], "source": "handwritten:47"}
+{"text": "Call Boss.", "intents": [{"type": "phone.call", "contact": "Boss"}], "source": "handwritten:63"}
+{"text": "Navigate to the nearest charging station.", "intents": [{"type": "nav.start", "destination": "Charging Station"}], "source": "nlu_v2:heldout_unseen"}
+{"text": "Start the car, show the way home, and set the ambient colour to cyan.", "intents": [{"type": "ignition", "mode": "on"}, {"type": "nav.start", "destination": "Home"}, {"type": "ambient.color", "color": "cyan"}], "source": "multi"}
+{"text": "Turn on the mood lights.", "intents": [{"type": "ambient.power", "on": true}], "source": "handwritten:31"}
+{"text": "Set the AC temperature to 20 degrees and set the fan speed to 6.", "intents": [{"type": "climate.setTemp", "value": 20}, {"type": "climate.fan", "value": 6}], "source": "handwritten:134"}
+{"text": "Hey, raise the temperature a little, then let outside air in, and set the cabin to 17 degrees.", "intents": [{"type": "climate.adjustTemp", "delta": 1}, {"type": "climate.recirc", "on": false}, {"type": "climate.setTemp", "value": 17}], "source": "multi"}
+{"text": "It is very cold in here", "intents": [{"type": "climate.adjustTemp", "delta": 2, "feeling": "cold"}], "source": "handwritten:2"}
+{"text": "Lock the doors.", "intents": [{"type": "doors.lock", "locked": true}], "source": "handwritten:83"}
+{"text": "Turn off the AC quickly and warm the car up, please.", "intents": [{"type": "climate.power", "on": false}, {"type": "climate.adjustTemp", "delta": 2}], "source": "multi"}
+{"text": "Hey, set the temperature to 20, buddy.", "intents": [{"type": "climate.setTemp", "value": 20}], "source": "handwritten:0"}
+{"text": "Set the AC to 25 degrees.", "intents": [{"type": "climate.setTemp", "value": 25}], "source": "handwritten:121"}
+{"text": "Open the bonnet.", "intents": [], "source": "handwritten:103"}
+{"text": "How many kilometers left?", "intents": [{"type": "query", "topic": "distance"}], "source": "handwritten:110"}
+{"text": "What is the toll to the hospital, I want to relax, and make it cooler because I'm hot.", "intents": [{"type": "query", "topic": "toll", "destination": "Hospital"}, {"type": "mood", "mood": "relax"}, {"type": "climate.adjustTemp", "delta": -2, "feeling": "hot"}], "source": "multi"}
+{"text": "Play the next song, then start the music.", "intents": [{"type": "media.skip", "dir": 1}, {"type": "media.play", "radio": false}], "source": "multi"}
+{"text": "Listen, increase the airflow a little and show the trip meter", "intents": [{"type": "climate.fan", "delta": 1}, {"type": "cluster.view", "view": "trip"}], "source": "multi"}
+{"text": "Turn up the music volume and set the ambient color to yellow.", "intents": [{"type": "media.volume", "delta": 4}, {"type": "ambient.color", "color": "yellow"}], "source": "multi"}
+{"text": "It feels like an oven inside, please, and turn off the AC a bit.", "intents": [{"type": "climate.adjustTemp", "delta": -2, "feeling": "hot"}, {"type": "climate.power", "on": false}], "source": "multi"}
+{"text": "Do something with the AC quickly.", "intents": [], "source": "nlu_v2:test"}
+{"text": "Play the next song, and also turn off the seat ventilation, and turn on brake hold.", "intents": [{"type": "media.skip", "dir": 1}, {"type": "seat.vent", "target": "driver", "level": 0}, {"type": "autohold", "on": true}], "source": "multi"}
+{"text": "Increase the volume a little.", "intents": [{"type": "media.volume", "delta": 2}], "source": "nlu_v2:test"}
+{"text": "Switch the car to sport mode and increase the volume.", "intents": [{"type": "drive.mode", "mode": "sport"}, {"type": "media.volume", "delta": 4}], "source": "multi"}
+{"text": "Hey, turn the blower down a little.", "intents": [{"type": "climate.fan", "delta": -1}], "source": "nlu_v2:test"}
+{"text": "I'm overheating, please cool the car.", "intents": [{"type": "climate.adjustTemp", "delta": -2}], "source": "nlu_v2:heldout_unseen"}
+{"text": "Turn the AC up a little.", "intents": [{"type": "climate.adjustTemp", "delta": 1}], "source": "handwritten:118"}
+{"text": "Who is the prime minister?", "intents": [], "source": "handwritten:104"}
+{"text": "Hey, open the driver's window.", "intents": [{"type": "window", "target": "driver", "open": 100}], "source": "handwritten:127"}
+{"text": "Turn off the interior light.", "intents": [{"type": "lights.cabin", "on": false}], "source": "handwritten:82"}
+{"text": "Save fuel, and set the temperature to 20.", "intents": [{"type": "drive.mode", "mode": "eco"}, {"type": "climate.setTemp", "value": 20}], "source": "multi"}
+{"text": "Navigate to the nearest hospital.", "intents": [{"type": "nav.start", "destination": "The Nearest Hospital"}], "source": "nlu_v2:test"}
+{"text": "Pause it.", "intents": [{"type": "media.pause"}], "source": "handwritten:22"}
+{"text": "Reduce the blower speed", "intents": [{"type": "climate.fan", "delta": -1}], "source": "nlu_v2:heldout_unseen"}
+{"text": "Turn off the AC.", "intents": [{"type": "climate.power", "on": false}], "source": "handwritten:6"}
+{"text": "Traffic was heavy today.", "intents": [], "source": "nlu_v2:test"}
+{"text": "Okay, make the AC a bit more chilled.", "intents": [{"type": "climate.adjustTemp", "delta": -1}], "source": "nlu_v2:test"}
+{"text": "Hey, turn on the heater to warm up the cabin, and then play some retro songs.", "intents": [{"type": "climate.adjustTemp", "delta": 2}, {"type": "media.play", "genre": "retro", "radio": false}], "source": "multi"}
+{"text": "Hey, turn on the air conditioning quickly.", "intents": [{"type": "climate.power", "on": true}], "source": "nlu_v2:test"}
+{"text": "The cabin is too cold, make it warmer now.", "intents": [{"type": "climate.adjustTemp", "delta": 2}], "source": "nlu_v2:test"}
+{"text": "Turn off the AC and also tell me how far the office is, then navigate to Verna Hospital, please.", "intents": [{"type": "climate.power", "on": false}, {"type": "query", "topic": "distance", "destination": "Office"}, {"type": "nav.start", "destination": "Hospital"}], "source": "multi"}
+{"text": "Set the AC to 24 and take me to Connaught Place.", "intents": [{"type": "climate.setTemp", "value": 24}, {"type": "nav.start", "destination": "Connaught Place"}], "source": "multi"}
+{"text": "Turn off seat ventilation and put it in drive.", "intents": [{"type": "seat.vent", "target": "driver", "level": 0}, {"type": "gear", "gear": "D"}], "source": "multi"}
+{"text": "What can you do?", "intents": [{"type": "help"}], "source": "handwritten:100"}
+{"text": "Turn on the AC.", "intents": [{"type": "climate.power", "on": true}], "source": "nlu_v2:test"}
+{"text": "Lower the fan speed and play some cool music.", "intents": [{"type": "climate.fan", "delta": -1}, {"type": "media.play", "radio": false}], "source": "multi"}
+{"text": "Turn on fresh air, turn on the AC, turn off the engine, and set the temperature to 27 degrees.", "intents": [{"type": "climate.recirc", "on": false}, {"type": "climate.power", "on": true}, {"type": "ignition", "mode": "acc"}, {"type": "climate.setTemp", "value": 27}], "source": "multi"}
+{"text": "Navigate to Select Citywalk. How much is the petrol? Also, keep me in my lane.", "intents": [{"type": "nav.start", "destination": "Select Citywalk"}, {"type": "query", "topic": "fuel"}, {"type": "adas.lka", "on": true}], "source": "multi"}
+{"text": "Hey, turn on the air conditioning, and also, lower the volume, I'm sweating a lot, hurry.", "intents": [{"type": "climate.power", "on": true}, {"type": "media.volume", "delta": -4}, {"type": "climate.adjustTemp", "delta": -2, "feeling": "hot"}], "source": "multi"}
+{"text": "Please turn off the AC.", "intents": [{"type": "climate.power", "on": false}], "source": "nlu_v2:heldout_unseen"}
+{"text": "Pause the song and navigate to Cyber Hub.", "intents": [{"type": "media.pause"}, {"type": "nav.start", "destination": "Cyber Hub"}], "source": "multi"}
+{"text": "Increase the volume a little and end the phone call.", "intents": [{"type": "media.volume", "delta": 2}, {"type": "phone.end"}], "source": "multi"}
+{"text": "Turn off the AC.", "intents": [{"type": "climate.power", "on": false}], "source": "handwritten:116"}
+{"text": "Hey, switch off the air conditioning now.", "intents": [{"type": "climate.power", "on": false}], "source": "nlu_v2:test"}
+{"text": "Increase the blower speed and turn off the air conditioning.", "intents": [{"type": "climate.fan", "delta": 1}, {"type": "climate.power", "on": false}], "source": "multi"}
+{"text": "Hey, order a pizza please.", "intents": [], "source": "nlu_v2:test"}
+{"text": "When will we reach the nearest petrol pump?", "intents": [{"type": "query", "topic": "eta", "destination": "Nearest Petrol Pump"}], "source": "handwritten:107"}
+{"text": "I need a bit more air.", "intents": [{"type": "climate.fan", "delta": 1}], "source": "nlu_v2:heldout_unseen"}
+{"text": "How much fuel is left?", "intents": [{"type": "query", "topic": "fuel"}], "source": "handwritten:93"}
+{"text": "Start the car.", "intents": [{"type": "ignition", "mode": "on"}], "source": "handwritten:72"}
+{"text": "Turn off seat ventilation. Stop showing the route.", "intents": [{"type": "seat.vent", "target": "driver", "level": 0}, {"type": "nav.stop"}], "source": "multi"}
+{"text": "Turn it up a little", "intents": [], "source": "handwritten:106"}
+{"text": "Make it cooler because it feels like an oven and put the car in reverse.", "intents": [{"type": "climate.adjustTemp", "delta": -2, "feeling": "hot"}, {"type": "gear", "gear": "R"}], "source": "multi"}
+{"text": "What is the toll to the hospital and open the climate control screen.", "intents": [{"type": "query", "topic": "toll", "destination": "Hospital"}, {"type": "screen", "page": "climate"}], "source": "multi"}
+{"text": "Hey, make the blower quieter please, then set the AC to 21 degrees please.", "intents": [{"type": "climate.fan", "delta": -1}, {"type": "climate.setTemp", "value": 21}], "source": "multi"}
+{"text": "Set a romantic mood.", "intents": [{"type": "mood", "mood": "romantic"}], "source": "handwritten:41"}
+{"text": "Cabin temperature.", "intents": [], "source": "nlu_v2:test"}
+{"text": "Turn on the AC, enable brake hold, make it warmer, and close the driver window.", "intents": [{"type": "climate.power", "on": true}, {"type": "autohold", "on": true}, {"type": "climate.adjustTemp", "delta": 2}, {"type": "window", "target": "driver", "open": 0}], "source": "multi"}
+{"text": "Turn off the climate control.", "intents": [{"type": "climate.power", "on": false}], "source": "nlu_v2:test"}
+{"text": "Play the next song.", "intents": [{"type": "media.skip", "dir": 1}], "source": "nlu_v2:test"}
+{"text": "Make it a bit more.", "intents": [], "source": "nlu_v2:heldout_unseen"}
+{"text": "Increase the volume, please and play some devotional songs.", "intents": [{"type": "media.volume", "delta": 4}, {"type": "media.play", "genre": "devotional", "radio": false}], "source": "multi"}
+{"text": "It's very hot.", "intents": [{"type": "climate.adjustTemp", "delta": -2, "feeling": "hot"}], "source": "handwritten:119"}
+{"text": "How much will the petrol cost to get to the airport?", "intents": [{"type": "query", "topic": "fuel_cost", "destination": "Airport"}], "source": "handwritten:113"}
+{"text": "Turn off the air conditioning and turn the heater on to warm the cabin.", "intents": [{"type": "climate.power", "on": false}, {"type": "climate.adjustTemp", "delta": 2}], "source": "multi"}
+{"text": "Make the lights pink, please.", "intents": [{"type": "ambient.color", "color": "pink"}], "source": "handwritten:30"}
+{"text": "Play the music.", "intents": [{"type": "media.play", "radio": false}], "source": "nlu_v2:test"}
+{"text": "Hey, turn the music back on and then switch to eco mode to save fuel.", "intents": [{"type": "media.play", "radio": false}, {"type": "drive.mode", "mode": "eco"}], "source": "multi"}
+{"text": "Hey, what's the weather today?", "intents": [], "source": "handwritten:104"}
+{"text": "Turn off the air conditioning, go back one song, and lower the volume a little.", "intents": [{"type": "climate.power", "on": false}, {"type": "media.skip", "dir": -1}, {"type": "media.volume", "delta": -2}], "source": "multi"}
+{"text": "Hey, raise the temperature a little, then route to the railway station, and then turn off the engine.", "intents": [{"type": "climate.adjustTemp", "delta": 1}, {"type": "nav.start", "destination": "The Railway Station"}, {"type": "ignition", "mode": "acc"}], "source": "multi"}
+{"text": "How long will it take to get to the airport, and make the lights blue quickly.", "intents": [{"type": "query", "topic": "eta", "destination": "Airport"}, {"type": "ambient.color", "color": "blue"}], "source": "multi"}
+{"text": "Play some love songs, make it cooler, and navigate home", "intents": [{"type": "media.play", "genre": "romantic", "radio": false}, {"type": "climate.adjustTemp", "delta": -2}, {"type": "nav.start", "destination": "Home"}], "source": "multi"}
+{"text": "Make it cooler because I'm hot.", "intents": [{"type": "climate.adjustTemp", "delta": -2, "feeling": "hot"}], "source": "nlu_v2:test"}
+{"text": "Navigate to Koramangala.", "intents": [{"type": "nav.start", "destination": "Koramangala"}], "source": "nlu_v2:test"}
+{"text": "Turn on the AC and shift to drive.", "intents": [{"type": "climate.power", "on": true}, {"type": "gear", "gear": "D"}], "source": "multi"}
+{"text": "Hey, I really don't like this song", "intents": [{"type": "media.skip", "dir": 1}], "source": "nlu_v2:test"}
+{"text": "Turn off the air conditioning and the ambient lights.", "intents": [{"type": "climate.power", "on": false}, {"type": "ambient.power", "on": false}], "source": "handwritten:131"}
+{"text": "Play the previous track, set drive mode to normal, make it warmer, and turn on the ambient lights", "intents": [{"type": "media.skip", "dir": -1}, {"type": "drive.mode", "mode": "normal"}, {"type": "climate.adjustTemp", "delta": 2}, {"type": "ambient.power", "on": true}], "source": "multi"}
+{"text": "Increase the airflow from the vents.", "intents": [{"type": "climate.fan", "delta": 1}], "source": "nlu_v2:heldout_unseen"}
+{"text": "Turn off the mood lights.", "intents": [{"type": "ambient.power", "on": false}], "source": "handwritten:32"}
+{"text": "How much toll to India Gate then hey, it is very hot now and hey, search for Connaught Place", "intents": [{"type": "query", "topic": "toll", "destination": "India Gate"}, {"type": "climate.adjustTemp", "delta": -2, "feeling": "hot"}, {"type": "nav.start", "destination": "Connaught Place"}], "source": "multi"}
+{"text": "Lower the volume.", "intents": [{"type": "media.volume", "delta": -4}], "source": "nlu_v2:heldout_unseen"}
+{"text": "Set the fan speed to 6 and start the music.", "intents": [{"type": "climate.fan", "value": 6}, {"type": "media.play", "radio": false}], "source": "multi"}
+{"text": "Set the passenger seat cooling to level 3.", "intents": [{"type": "seat.vent", "target": "passenger", "level": 3}], "source": "handwritten:59"}
+{"text": "Make the AC a little colder.", "intents": [{"type": "climate.adjustTemp", "delta": -1}], "source": "nlu_v2:heldout_unseen"}
+{"text": "Turn on the AC and how much time is left?", "intents": [{"type": "climate.power", "on": true}, {"type": "query", "topic": "eta"}], "source": "multi"}
+{"text": "Listen, raise the temperature a little now", "intents": [{"type": "climate.adjustTemp", "delta": 1}], "source": "nlu_v2:test"}
+{"text": "Turn on the AC.", "intents": [{"type": "climate.power", "on": true}], "source": "nlu_v2:test"}
+{"text": "Decrease the volume a little.", "intents": [{"type": "media.volume", "delta": -2}], "source": "nlu_v2:heldout_unseen"}
+{"text": "How long will it take and what is the fuel cost?", "intents": [{"type": "query", "topic": "eta"}, {"type": "query", "topic": "fuel_cost"}], "source": "handwritten:140"}
+{"text": "Stop showing the route now.", "intents": [{"type": "nav.stop"}], "source": "handwritten:62"}
+{"text": "Listen, increase the airflow a little", "intents": [{"type": "climate.fan", "delta": 1}], "source": "nlu_v2:test"}
+{"text": "Turn off the wipers, play the next track, and turn on the heater to warm the cabin.", "intents": [{"type": "wipers", "mode": "off"}, {"type": "media.skip", "dir": 1}, {"type": "climate.adjustTemp", "delta": 2}], "source": "multi"}
+{"text": "Turn on the AC and skip to the next song.", "intents": [{"type": "climate.power", "on": true}, {"type": "media.skip", "dir": 1}], "source": "multi"}
+{"text": "Reduce the fan speed, set the temperature to 26 degrees, and start playing music.", "intents": [{"type": "climate.fan", "delta": -1}, {"type": "climate.setTemp", "value": 26}, {"type": "media.play", "radio": false}], "source": "multi"}
+{"text": "How far is the Office, and increase the fan speed.", "intents": [{"type": "query", "topic": "distance", "destination": "Office"}, {"type": "climate.fan", "delta": 1}], "source": "multi"}
+{"text": "How many kilometers left?", "intents": [{"type": "query", "topic": "distance"}], "source": "handwritten:110"}
+{"text": "Hold the song.", "intents": [{"type": "media.pause"}], "source": "nlu_v2:heldout_unseen"}
+{"text": "Play FM 94.3.", "intents": [{"type": "media.play", "radio": true, "freq": 94.3}], "source": "handwritten:21"}
+{"text": "Play evergreen songs and lower the volume.", "intents": [{"type": "media.play", "genre": "retro", "radio": false}, {"type": "media.volume", "delta": -4}], "source": "multi"}
+{"text": "Set interior temperature to 20 degrees.", "intents": [{"type": "climate.setTemp", "value": 20}], "source": "handwritten:0"}
+{"text": "Turn off the AC and listen, I don't like this song at all.", "intents": [{"type": "climate.power", "on": false}, {"type": "media.skip", "dir": 1}], "source": "multi"}
+{"text": "Set the cabin to 23 degrees, and hey, close the passenger window, and it's so hot I'm dying.", "intents": [{"type": "climate.setTemp", "value": 23}, {"type": "window", "target": "passenger", "open": 0}, {"type": "climate.adjustTemp", "delta": -2, "feeling": "hot"}], "source": "multi"}
+{"text": "Cool the car quickly.", "intents": [{"type": "climate.adjustTemp", "delta": -2}], "source": "nlu_v2:test"}
+{"text": "Hey, turn on the heater to warm up the cabin.", "intents": [{"type": "climate.adjustTemp", "delta": 2}], "source": "nlu_v2:test"}
+{"text": "Play some love songs", "intents": [{"type": "media.play", "genre": "romantic", "radio": false}], "source": "handwritten:15"}
+{"text": "Turn off the turn signal.", "intents": [{"type": "indicator", "dir": "off"}], "source": "handwritten:80"}
+{"text": "Play some love songs", "intents": [{"type": "media.play", "genre": "romantic", "radio": false}], "source": "handwritten:15"}
+{"text": "Search for India Gate, make it warmer, play some music, and lower the volume because it's too noisy.", "intents": [{"type": "nav.start", "destination": "India Gate"}, {"type": "climate.adjustTemp", "delta": 2}, {"type": "media.play", "radio": false}, {"type": "media.volume", "delta": -4}], "source": "multi"}
+{"text": "Increase the fan speed, please.", "intents": [{"type": "climate.fan", "delta": 1}], "source": "nlu_v2:test"}
+{"text": "Hey, put it in park.", "intents": [{"type": "gear", "gear": "P"}], "source": "handwritten:76"}
+{"text": "Turn on the AC, please, and blow more air.", "intents": [{"type": "climate.power", "on": true}, {"type": "climate.fan", "delta": 1}], "source": "multi"}
+{"text": "I don't like this song at all, and I can't hear anything.", "intents": [{"type": "media.skip", "dir": 1}, {"type": "media.volume", "delta": 4}], "source": "multi"}
+{"text": "Hey, turn off the hazards, then brother, the volume is very loud.", "intents": [{"type": "lights.hazard", "on": false}, {"type": "media.volume", "delta": -8}], "source": "multi"}
+{"text": "Navigate to MG Road and turn off the AC.", "intents": [{"type": "nav.start", "destination": "Mg Road"}, {"type": "climate.power", "on": false}], "source": "multi"}
+{"text": "Set the AC to 22 degrees.", "intents": [{"type": "climate.setTemp", "value": 22}], "source": "nlu_v2:heldout_unseen"}
+{"text": "Hey, turn off the hazards and put it in drive.", "intents": [{"type": "lights.hazard", "on": false}, {"type": "gear", "gear": "D"}], "source": "multi"}
+{"text": "Turn on fresh air, turn on climate control, and skip to the next song.", "intents": [{"type": "climate.recirc", "on": false}, {"type": "climate.power", "on": true}, {"type": "media.skip", "dir": 1}], "source": "multi"}
+{"text": "Make the lights white and turn the fan up now.", "intents": [{"type": "ambient.color", "color": "white"}, {"type": "climate.fan", "delta": 1}], "source": "multi"}
+{"text": "Increase the volume a lot and make it cooler because it feels hot.", "intents": [{"type": "media.volume", "delta": 8}, {"type": "climate.adjustTemp", "delta": -2, "feeling": "hot"}], "source": "multi"}
+{"text": "Turn off defrost, navigate to Cyber Hub, and pause the song.", "intents": [{"type": "climate.defrost", "on": false}, {"type": "nav.start", "destination": "Cyber Hub"}, {"type": "media.pause"}], "source": "multi"}
+{"text": "Increase the blower speed.", "intents": [{"type": "climate.fan", "delta": 1}], "source": "nlu_v2:test"}
+{"text": "It feels like an oven in the car, please", "intents": [{"type": "climate.adjustTemp", "delta": -2, "feeling": "hot"}], "source": "nlu_v2:test"}
+{"text": "Show me the way to the office. Then, please lower the blower.", "intents": [{"type": "nav.start", "destination": "Office"}, {"type": "climate.fan", "delta": -1}], "source": "multi"}
+{"text": "Make the music a bit louder.", "intents": [{"type": "media.volume", "delta": 2}], "source": "nlu_v2:heldout_unseen"}
+{"text": "Play the next track and tell me the fuel level", "intents": [{"type": "media.skip", "dir": 1}, {"type": "query", "topic": "fuel"}], "source": "multi"}
+{"text": "Increase the volume, please and replay the previous track.", "intents": [{"type": "media.volume", "delta": 4}, {"type": "media.skip", "dir": -1}], "source": "multi"}
+{"text": "Mute the volume.", "intents": [{"type": "media.volume", "mute": true}], "source": "handwritten:28"}
+{"text": "Hey, switch off the air conditioning now, and set light colour number 3.", "intents": [{"type": "climate.power", "on": false}, {"type": "ambient.hue", "hue": 2}], "source": "multi"}
+{"text": "Set interior temperature to 23 degrees.", "intents": [{"type": "climate.setTemp", "value": 23}], "source": "handwritten:0"}
+{"text": "Please turn on the heater and warm up the cabin", "intents": [{"type": "climate.adjustTemp", "delta": 2}], "source": "nlu_v2:test"}
+{"text": "Play the next track", "intents": [{"type": "media.skip", "dir": 1}], "source": "nlu_v2:test"}
+{"text": "Hey, raise the temperature a little.", "intents": [{"type": "climate.adjustTemp", "delta": 1}], "source": "nlu_v2:test"}
+{"text": "Play the next track and start navigation to the railway station", "intents": [{"type": "media.skip", "dir": 1}, {"type": "nav.start", "destination": "The Railway Station"}], "source": "multi"}
+{"text": "Stop showing the route now.", "intents": [{"type": "nav.stop"}], "source": "handwritten:62"}
+{"text": "Set the AC to 22 degrees and make it warmer, the cabin is too cold.", "intents": [{"type": "climate.setTemp", "value": 22}, {"type": "climate.adjustTemp", "delta": 2}], "source": "multi"}
+{"text": "Switch the car to sport mode.", "intents": [{"type": "drive.mode", "mode": "sport"}], "source": "handwritten:65"}
+{"text": "What time is it now, and please turn the heater on to warm the cabin?", "intents": [{"type": "query", "topic": "time"}, {"type": "climate.adjustTemp", "delta": 2}], "source": "multi"}
+{"text": "Turn the volume down and set the fan to level 2", "intents": [{"type": "media.volume", "delta": -4}, {"type": "climate.fan", "value": 2}], "source": "multi"}
+{"text": "Turn up the volume, and turn off the AC.", "intents": [{"type": "media.volume", "delta": 4}, {"type": "climate.power", "on": false}], "source": "multi"}
+{"text": "It feels like an oven inside, please, and then close the window.", "intents": [{"type": "climate.adjustTemp", "delta": -2, "feeling": "hot"}, {"type": "window", "target": "driver", "open": 0}], "source": "multi"}
+{"text": "Turn on the mood lights.", "intents": [{"type": "ambient.power", "on": true}], "source": "handwritten:31"}
+{"text": "Navigate to the railway station and lower the fan speed.", "intents": [{"type": "nav.start", "destination": "The Railway Station"}, {"type": "climate.fan", "delta": -1}], "source": "multi"}
+{"text": "Warm up the car and decrease the blower.", "intents": [{"type": "climate.adjustTemp", "delta": 2}, {"type": "climate.fan", "delta": -1}], "source": "multi"}
+{"text": "Send a WhatsApp message.", "intents": [], "source": "handwritten:105"}
+{"text": "What song is this?", "intents": [{"type": "query", "topic": "music"}], "source": "handwritten:97"}
+{"text": "Set interior temperature to 27 degrees and skip to next track.", "intents": [{"type": "climate.setTemp", "value": 27}, {"type": "media.skip", "dir": 1}], "source": "multi"}
+{"text": "Do the usual.", "intents": [], "source": "nlu_v2:test"}
+{"text": "The volume is very low please.", "intents": [{"type": "media.volume", "delta": 8}], "source": "nlu_v2:test"}
+{"text": "Turn on the interior lights.", "intents": [{"type": "lights.cabin", "on": true}], "source": "handwritten:81"}
+{"text": "Play the previous track.", "intents": [{"type": "media.skip", "dir": -1}], "source": "nlu_v2:heldout_unseen"}
+{"text": "Set temperature to 20 degrees and make it warmer now.", "intents": [{"type": "climate.setTemp", "value": 20}, {"type": "climate.adjustTemp", "delta": 2}], "source": "multi"}
+{"text": "Set the AC to 22 degrees and play the next song please.", "intents": [{"type": "climate.setTemp", "value": 22}, {"type": "media.skip", "dir": 1}], "source": "multi"}
+{"text": "Increase the interior lighting and turn on the heater to make it warmer.", "intents": [{"type": "ambient.brightness", "delta": 0.2}, {"type": "climate.adjustTemp", "delta": 2}], "source": "multi"}
+{"text": "Turn on the AC and pause the music.", "intents": [{"type": "climate.power", "on": true}, {"type": "media.pause"}], "source": "multi"}
+{"text": "Turn the AC down a little.", "intents": [{"type": "climate.adjustTemp", "delta": -1}], "source": "handwritten:117"}
+{"text": "It's very hot.", "intents": [{"type": "climate.adjustTemp", "delta": -2, "feeling": "hot"}], "source": "handwritten:119"}
+{"text": "Make the lights breathe quickly.", "intents": [{"type": "ambient.mode", "mode": "breathe"}], "source": "handwritten:35"}
+{"text": "Play evergreen songs.", "intents": [{"type": "media.play", "genre": "retro", "radio": false}], "source": "handwritten:18"}
+{"text": "Turn it up a little", "intents": [], "source": "handwritten:106"}
+{"text": "Pause the song.", "intents": [{"type": "media.pause"}], "source": "nlu_v2:test"}
+{"text": "Close all windows and close the sunroof.", "intents": [{"type": "window", "target": "both", "open": 0}, {"type": "sunroof", "open": false}], "source": "handwritten:133"}
+{"text": "Put it in park.", "intents": [{"type": "gear", "gear": "P"}], "source": "handwritten:76"}
+{"text": "Set interior temperature to 27 degrees.", "intents": [{"type": "climate.setTemp", "value": 27}], "source": "handwritten:0"}
+{"text": "Make the blower softer, and lower the volume.", "intents": [{"type": "climate.fan", "delta": -1}, {"type": "media.volume", "delta": -4}], "source": "multi"}
+{"text": "Navigate to Saket and set the temperature to 23 degrees.", "intents": [{"type": "nav.start", "destination": "Saket"}, {"type": "climate.setTemp", "value": 23}], "source": "multi"}
+{"text": "Set the AC to 20 degrees and the fan to level 2.", "intents": [{"type": "climate.setTemp", "value": 20}, {"type": "climate.fan", "value": 2}], "source": "handwritten:134"}
+{"text": "Set the car to sport mode.", "intents": [{"type": "drive.mode", "mode": "sport"}], "source": "handwritten:65"}
+{"text": "Put the car on autopilot.", "intents": [], "source": "nlu_v2:heldout_unseen"}
+{"text": "Set the climate to 22 degrees, increase the fan speed a little, and turn the music back on.", "intents": [{"type": "climate.setTemp", "value": 22}, {"type": "climate.fan", "delta": 1}, {"type": "media.play", "radio": false}], "source": "multi"}
+{"text": "Hey, close the passenger window.", "intents": [{"type": "window", "target": "passenger", "open": 0}], "source": "handwritten:53"}
+{"text": "Turn the volume down, enable brake hold, and skip to the previous track", "intents": [{"type": "media.volume", "delta": -4}, {"type": "autohold", "on": true}, {"type": "media.skip", "dir": -1}], "source": "multi"}
+{"text": "Turn on brake hold.", "intents": [{"type": "autohold", "on": true}], "source": "handwritten:85"}
+{"text": "Make the lights white.", "intents": [{"type": "ambient.color", "color": "white"}], "source": "handwritten:30"}
+{"text": "Play the previous song.", "intents": [{"type": "media.skip", "dir": -1}], "source": "nlu_v2:heldout_unseen"}
+{"text": "Hey, I don't like this song at all.", "intents": [{"type": "media.skip", "dir": 1}], "source": "nlu_v2:test"}
+{"text": "Open all the windows, please.", "intents": [{"type": "window", "target": "both", "open": 100}], "source": "handwritten:55"}
+{"text": "Hey, turn on the red lights.", "intents": [{"type": "ambient.color", "color": "red"}], "source": "handwritten:129"}
+{"text": "Turn the heater on and warm the cabin.", "intents": [{"type": "climate.adjustTemp", "delta": 2}], "source": "nlu_v2:test"}
+{"text": "Warm up the car.", "intents": [{"type": "climate.adjustTemp", "delta": 2}], "source": "nlu_v2:test"}
+{"text": "Okay, reduce the blower speed now, and then set the GPS destination to India Gate.", "intents": [{"type": "climate.fan", "delta": -1}, {"type": "nav.start", "destination": "India Gate"}], "source": "multi"}
+{"text": "Play the next track.", "intents": [{"type": "media.skip", "dir": 1}], "source": "nlu_v2:test"}
+{"text": "Turn off traction control.", "intents": [], "source": "nlu_v2:heldout_unseen"}
+{"text": "Set the wipers to fast.", "intents": [{"type": "wipers", "mode": "fast"}], "source": "handwritten:46"}
+{"text": "Change something.", "intents": [], "source": "nlu_v2:test"}
+{"text": "Raise the temperature a little.", "intents": [{"type": "climate.adjustTemp", "delta": 1}], "source": "nlu_v2:test"}
+{"text": "Hey, route to India Gate, turn on the hazards, and what is the tyre pressure?", "intents": [{"type": "nav.start", "destination": "India Gate"}, {"type": "lights.hazard", "on": true}, {"type": "query", "topic": "tyres"}], "source": "multi"}
+{"text": "Is there a toll on the way, and start the song please, then play the next song.", "intents": [{"type": "query", "topic": "toll"}, {"type": "media.play", "radio": false}, {"type": "media.skip", "dir": 1}], "source": "multi"}
+{"text": "Okay, lower the blower speed a little, switch to normal mode, and turn down the music volume, it's too noisy right now.", "intents": [{"type": "climate.fan", "delta": -1}, {"type": "drive.mode", "mode": "normal"}, {"type": "media.volume", "delta": -4}], "source": "multi"}
+{"text": "Increase the volume a little and show the route to Office.", "intents": [{"type": "media.volume", "delta": 2}, {"type": "nav.start", "destination": "Office"}], "source": "multi"}
+{"text": "Decrease the volume.", "intents": [{"type": "media.volume", "delta": -4}], "source": "handwritten:123"}
+{"text": "I'd like it at twenty five and then make the audio louder please quickly", "intents": [{"type": "climate.setTemp", "value": 25}, {"type": "media.volume", "delta": 4}], "source": "multi"}
+{"text": "Turn on brake hold and set the ambient lighting to breathing mode.", "intents": [{"type": "autohold", "on": true}, {"type": "ambient.mode", "mode": "breathe"}], "source": "multi"}
+{"text": "Make the lights dance to the beat and end the call.", "intents": [{"type": "ambient.mode", "mode": "music"}, {"type": "phone.end"}], "source": "multi"}
+{"text": "Unlock the doors.", "intents": [{"type": "doors.lock", "locked": false}], "source": "handwritten:84"}
+{"text": "Increase the heating, and how many kilometers are left?", "intents": [{"type": "climate.adjustTemp", "delta": 2}, {"type": "query", "topic": "distance"}], "source": "multi"}
+{"text": "Increase the volume, please.", "intents": [{"type": "media.volume", "delta": 4}], "source": "nlu_v2:test"}
+{"text": "I'd like it at twenty five and then set ambient colour to gold", "intents": [{"type": "climate.setTemp", "value": 25}, {"type": "ambient.color", "color": "gold"}], "source": "multi"}
+{"text": "Play the next song and what is the ETA?", "intents": [{"type": "media.skip", "dir": 1}, {"type": "query", "topic": "eta"}], "source": "multi"}
+{"text": "Hey, turn on the music.", "intents": [{"type": "media.play", "radio": false}], "source": "handwritten:124"}
+{"text": "Play some devotional songs and make the AC a bit cooler.", "intents": [{"type": "media.play", "genre": "devotional", "radio": false}, {"type": "climate.adjustTemp", "delta": -1}], "source": "multi"}
+{"text": "Set the AC to 28 degrees and please start the AC quickly.", "intents": [{"type": "climate.setTemp", "value": 28}, {"type": "climate.power", "on": true}], "source": "multi"}
+{"text": "Open the driver window a little.", "intents": [{"type": "window", "target": "driver", "open": 40}], "source": "handwritten:51"}
+{"text": "Put it in neutral quickly.", "intents": [{"type": "gear", "gear": "N"}], "source": "handwritten:77"}
+{"text": "Turn on the head lights.", "intents": [{"type": "lights.head", "on": true}], "source": "handwritten:68"}
+{"text": "Turn off the signal.", "intents": [{"type": "indicator", "dir": "off"}], "source": "handwritten:80"}
+{"text": "Hey, I really don't like this song, please.", "intents": [{"type": "media.skip", "dir": 1}], "source": "nlu_v2:test"}
+{"text": "Play the next song.", "intents": [{"type": "media.skip", "dir": 1}], "source": "nlu_v2:heldout_unseen"}
+{"text": "What is the toll to the hospital?", "intents": [{"type": "query", "topic": "toll", "destination": "Hospital"}], "source": "handwritten:111"}
+{"text": "Make the AC cooler.", "intents": [{"type": "climate.adjustTemp", "delta": -2}], "source": "nlu_v2:test"}
+{"text": "Turn on the air conditioning.", "intents": [{"type": "climate.power", "on": true}], "source": "nlu_v2:test"}
+{"text": "Open the boot.", "intents": [], "source": "nlu_v2:heldout_unseen"}
+{"text": "Turn off defrost.", "intents": [{"type": "climate.defrost", "on": false}], "source": "handwritten:14"}
+{"text": "Turn on the head lights and call Pooja.", "intents": [{"type": "lights.head", "on": true}, {"type": "phone.call", "contact": "Pooja"}], "source": "multi"}
+{"text": "Please play the next song", "intents": [{"type": "media.skip", "dir": 1}], "source": "nlu_v2:test"}
+{"text": "Set the AC to 27 degrees.", "intents": [{"type": "climate.setTemp", "value": 27}], "source": "handwritten:121"}
+{"text": "Put it in drive, how long until we reach the airport, and please unmute.", "intents": [{"type": "gear", "gear": "D"}, {"type": "query", "topic": "eta", "destination": "Airport"}, {"type": "media.volume", "mute": false}], "source": "multi"}
+{"text": "Hey, search for Connaught Place and then go back a track.", "intents": [{"type": "nav.start", "destination": "Connaught Place"}, {"type": "media.skip", "dir": -1}], "source": "multi"}
+{"text": "Set the AC to 24, I am sweating, make it cooler, and let outside air in.", "intents": [{"type": "climate.setTemp", "value": 24}, {"type": "climate.adjustTemp", "delta": -2, "feeling": "hot"}, {"type": "climate.recirc", "on": false}], "source": "multi"}
+{"text": "Turn off the interior light.", "intents": [{"type": "lights.cabin", "on": false}], "source": "handwritten:82"}
+{"text": "Is there a toll on the way?", "intents": [{"type": "query", "topic": "toll"}], "source": "handwritten:112"}
+{"text": "What can you do and skip to the next song.", "intents": [{"type": "help"}, {"type": "media.skip", "dir": 1}], "source": "multi"}
+{"text": "Turn off the turn signal quickly.", "intents": [{"type": "indicator", "dir": "off"}], "source": "handwritten:80"}
+{"text": "Make it cooler and open the sunroof.", "intents": [{"type": "climate.adjustTemp", "delta": -2, "feeling": "hot"}, {"type": "sunroof", "open": true}], "source": "multi"}
+{"text": "Pause the song.", "intents": [{"type": "media.pause"}], "source": "nlu_v2:test"}
+{"text": "It’s very cold, the sound is too low, please increase it and navigate to India Gate now.", "intents": [{"type": "climate.adjustTemp", "delta": 2, "feeling": "cold"}, {"type": "media.volume", "delta": 8}, {"type": "nav.start", "destination": "India Gate"}], "source": "multi"}
+{"text": "Do not turn off the AC.", "intents": [], "source": "nlu_v2:heldout_unseen"}
+{"text": "Hold the cabin at 19.5.", "intents": [{"type": "climate.setTemp", "value": 19.5}], "source": "nlu_v2:heldout_unseen"}
+{"text": "Set the AC to 28 degrees and the fan to 1.", "intents": [{"type": "climate.setTemp", "value": 28}, {"type": "climate.fan", "value": 1}], "source": "handwritten:134"}
+{"text": "Play the previous song.", "intents": [{"type": "media.skip", "dir": -1}], "source": "nlu_v2:test"}
+{"text": "Ask for tyre pressure, turn on the AC, set the fan to full, and make it slightly warmer.", "intents": [{"type": "query", "topic": "tyres"}, {"type": "climate.power", "on": true}, {"type": "climate.fan", "delta": 3}, {"type": "climate.adjustTemp", "delta": 1}], "source": "multi"}
+{"text": "Hold the cabin at 19.5, play the next song, plus turn on the air conditioner, and also play party music quickly, man.", "intents": [{"type": "climate.setTemp", "value": 19.5}, {"type": "media.skip", "dir": 1}, {"type": "climate.power", "on": true}, {"type": "media.play", "genre": "party", "radio": false}], "source": "multi"}
+{"text": "Hey, search for Connaught Place, and also reduce the AC a little quickly, plus set the AC to twenty-five.", "intents": [{"type": "nav.start", "destination": "Connaught Place"}, {"type": "climate.adjustTemp", "delta": -1}, {"type": "climate.setTemp", "value": 25}], "source": "multi"}
+{"text": "Make the lights breathe quickly and turn down the volume, it's too noisy.", "intents": [{"type": "ambient.mode", "mode": "breathe"}, {"type": "media.volume", "delta": -4}], "source": "multi"}
+{"text": "How long will it take to reach Home, and please play FM 100.1.", "intents": [{"type": "query", "topic": "eta", "destination": "Home"}, {"type": "media.play", "radio": true, "freq": 100.1}], "source": "multi"}
+{"text": "What time is it now.", "intents": [{"type": "query", "topic": "time"}], "source": "handwritten:94"}
+{"text": "Increase the fan speed.", "intents": [{"type": "climate.fan", "delta": 1}], "source": "handwritten:8"}
+{"text": "Turn off seat ventilation.", "intents": [{"type": "seat.vent", "target": "driver", "level": 0}], "source": "handwritten:60"}
+{"text": "Hey, shut off the AC please.", "intents": [{"type": "climate.power", "on": false}], "source": "nlu_v2:test"}
+{"text": "Don't turn the AC off.", "intents": [], "source": "nlu_v2:heldout_unseen"}
+{"text": "Hey, thanks Verna.", "intents": [{"type": "thanks"}], "source": "handwritten:101"}
+{"text": "It feels like an oven inside, please.", "intents": [{"type": "climate.adjustTemp", "delta": -2, "feeling": "hot"}], "source": "handwritten:1"}
+{"text": "Set the AC to 28 degrees.", "intents": [{"type": "climate.setTemp", "value": 28}], "source": "handwritten:121"}
+{"text": "How long until we reach Cyber Hub, quickly, and show the route to India Gate", "intents": [{"type": "query", "topic": "eta", "destination": "Cyber Hub"}, {"type": "nav.start", "destination": "India Gate"}], "source": "multi"}
+{"text": "Okay, the volume is very loud now, otherwise play evergreen songs, and then put the phone away.", "intents": [{"type": "media.volume", "delta": -8}, {"type": "media.play", "genre": "retro", "radio": false}, {"type": "phone.end"}], "source": "multi"}
+{"text": "Hey, set cabin to thirty five degrees.", "intents": [], "source": "nlu_v2:test"}
+{"text": "Turn off the air conditioning.", "intents": [{"type": "climate.power", "on": false}], "source": "nlu_v2:test"}
+{"text": "Turn off the AC.", "intents": [{"type": "climate.power", "on": false}], "source": "handwritten:116"}
+{"text": "Open all windows and set temperature to 20 degrees.", "intents": [{"type": "window", "target": "both", "open": 100}, {"type": "climate.setTemp", "value": 20}], "source": "multi"}
+{"text": "Make it cooler", "intents": [{"type": "climate.adjustTemp", "delta": -2, "feeling": "hot"}], "source": "nlu_v2:heldout_unseen"}
+{"text": "Set the climate to 20 degrees.", "intents": [{"type": "climate.setTemp", "value": 20}], "source": "nlu_v2:heldout_unseen"}
+{"text": "Turn on the AC.", "intents": [{"type": "climate.power", "on": true}], "source": "nlu_v2:heldout_unseen"}
+{"text": "Hey, I really don't like this song, please, and then show me the route to Saket.", "intents": [{"type": "media.skip", "dir": 1}, {"type": "nav.start", "destination": "Saket"}], "source": "multi"}
+{"text": "Turn it up a little", "intents": [], "source": "handwritten:106"}
+{"text": "Turn up the volume, turn on the air conditioner, and raise the temperature a little.", "intents": [{"type": "media.volume", "delta": 4}, {"type": "climate.power", "on": true}, {"type": "climate.adjustTemp", "delta": 1}], "source": "multi"}
+{"text": "Turn off the AC.", "intents": [{"type": "climate.power", "on": false}], "source": "handwritten:116"}
+{"text": "Turn the audio up, turn the climate control on, and raise the temperature a little.", "intents": [{"type": "media.volume", "delta": 4}, {"type": "climate.power", "on": true}, {"type": "climate.adjustTemp", "delta": 1}], "source": "multi"}
+{"text": "Set the cabin temperature to 26 degrees.", "intents": [{"type": "climate.setTemp", "value": 26}], "source": "nlu_v2:test"}
+{"text": "Set the AC to 24.", "intents": [{"type": "climate.setTemp", "value": 24}], "source": "handwritten:121"}
+{"text": "Make the AC a little cooler.", "intents": [{"type": "climate.adjustTemp", "delta": -1}], "source": "nlu_v2:test"}
+{"text": "Hey, close the passenger window and increase the light brightness.", "intents": [{"type": "window", "target": "passenger", "open": 0}, {"type": "ambient.brightness", "delta": 0.2}], "source": "multi"}
+{"text": "Increase the volume, please and cancel cruise control.", "intents": [{"type": "media.volume", "delta": 4}, {"type": "cruise", "on": false}], "source": "multi"}
+{"text": "Hey, order a pizza, friend.", "intents": [], "source": "nlu_v2:test"}
+{"text": "What time is it right now?", "intents": [{"type": "query", "topic": "time"}], "source": "handwritten:94"}
+{"text": "How long will it take to reach Home?", "intents": [{"type": "query", "topic": "eta", "destination": "Home"}], "source": "handwritten:107"}
+{"text": "Hey, set the passenger seat cooling to level 3, please. Then, increase the airflow a little, and show me the way to Saket.", "intents": [{"type": "seat.vent", "target": "passenger", "level": 3}, {"type": "climate.fan", "delta": 1}, {"type": "nav.start", "destination": "Saket"}], "source": "multi"}
+{"text": "Increase the volume and navigate to Saket.", "intents": [{"type": "media.volume", "delta": 4}, {"type": "nav.start", "destination": "Saket"}], "source": "multi"}
+{"text": "Hey, it's raining very hard.", "intents": [{"type": "wipers", "mode": "fast"}], "source": "handwritten:46"}
+{"text": "Play a cool song.", "intents": [{"type": "media.play", "radio": false}], "source": "nlu_v2:test"}
+{"text": "Hey, the volume is very low, and turn off the interior light.", "intents": [{"type": "media.volume", "delta": 8}, {"type": "lights.cabin", "on": false}], "source": "multi"}
+{"text": "Turn on fresh air.", "intents": [{"type": "climate.recirc", "on": false}], "source": "handwritten:12"}
+{"text": "Close all windows and increase the volume.", "intents": [{"type": "window", "target": "both", "open": 0}, {"type": "media.volume", "delta": 4}], "source": "multi"}
+{"text": "Navigate to Connaught Place.", "intents": [{"type": "nav.start", "destination": "Connaught Place"}], "source": "nlu_v2:heldout_unseen"}
+{"text": "It's very hot.", "intents": [{"type": "climate.adjustTemp", "delta": -2, "feeling": "hot"}], "source": "handwritten:119"}
+{"text": "Wipe the windshield.", "intents": [{"type": "wipers", "mode": "slow"}], "source": "handwritten:45"}
+{"text": "Turn on the air conditioning.", "intents": [{"type": "climate.power", "on": true}], "source": "nlu_v2:test"}
+{"text": "Set interior temperature to 27 degrees, make it colder, and ask how far Connaught Place is.", "intents": [{"type": "climate.setTemp", "value": 27}, {"type": "climate.adjustTemp", "delta": -2}, {"type": "query", "topic": "distance", "destination": "Connaught Place"}], "source": "multi"}
+{"text": "Tell me about today's traffic.", "intents": [], "source": "nlu_v2:test"}
+{"text": "Hey, change the settings.", "intents": [], "source": "nlu_v2:test"}
+{"text": "Turn off the climate control, increase the airflow a little, and navigate to the nearest charging station.", "intents": [{"type": "climate.power", "on": false}, {"type": "climate.fan", "delta": 1}, {"type": "nav.start", "destination": "Charging Station"}], "source": "multi"}
+{"text": "Engage the child lock.", "intents": [], "source": "handwritten:103"}
+{"text": "There is no need to turn off the AC.", "intents": [], "source": "nlu_v2:test"}
+{"text": "Lower the volume.", "intents": [{"type": "media.volume", "delta": -4}], "source": "nlu_v2:test"}
+{"text": "It's very hot, listen, play the previous track.", "intents": [{"type": "climate.adjustTemp", "delta": -2, "feeling": "hot"}, {"type": "media.skip", "dir": -1}], "source": "multi"}
+{"text": "Pause the music and stop navigation.", "intents": [{"type": "media.pause"}, {"type": "nav.stop"}], "source": "handwritten:136"}
+{"text": "How much fuel will it cost to get to Juhu Beach? And then play the next track now.", "intents": [{"type": "query", "topic": "fuel_cost", "destination": "Juhu Beach"}, {"type": "media.skip", "dir": 1}], "source": "multi"}
+{"text": "Switch off the air conditioning now and set the cabin temperature to 19.5.", "intents": [{"type": "climate.power", "on": false}, {"type": "climate.setTemp", "value": 19.5}], "source": "multi"}
+{"text": "Set the AC to 16 degrees and fan to 4.", "intents": [{"type": "climate.setTemp", "value": 16}, {"type": "climate.fan", "value": 4}], "source": "handwritten:134"}
+{"text": "Skip to the next track and turn off the recirculation.", "intents": [{"type": "media.skip", "dir": 1}, {"type": "climate.recirc", "on": false}], "source": "multi"}
+{"text": "Turn off seat ventilation.", "intents": [{"type": "seat.vent", "target": "driver", "level": 0}], "source": "handwritten:60"}
+{"text": "Turn off the AC and let outside air in.", "intents": [{"type": "climate.power", "on": false}, {"type": "climate.recirc", "on": false}], "source": "multi"}
+{"text": "Lower the music volume, set a romantic mood, and close the driver window.", "intents": [{"type": "media.volume", "delta": -4}, {"type": "mood", "mood": "romantic"}, {"type": "window", "target": "driver", "open": 0}], "source": "multi"}
+{"text": "Turn on the AC, please.", "intents": [{"type": "climate.power", "on": true}], "source": "handwritten:115"}
+{"text": "Adjust climate to 22", "intents": [{"type": "climate.setTemp", "value": 22}], "source": "nlu_v2:test"}
+{"text": "Lock the doors and turn off the driver seat ventilation.", "intents": [{"type": "doors.lock", "locked": true}, {"type": "seat.vent", "target": "driver", "level": 0}], "source": "multi"}
+{"text": "Open all windows.", "intents": [{"type": "window", "target": "both", "open": 100}], "source": "handwritten:55"}
+{"text": "Turn off seat ventilation. It's very cold.", "intents": [{"type": "seat.vent", "target": "driver", "level": 0}, {"type": "climate.adjustTemp", "delta": 2, "feeling": "cold"}], "source": "multi"}
+{"text": "Navigate to Hospital, turn on the climate system, and set ambient color to green.", "intents": [{"type": "nav.start", "destination": "Hospital"}, {"type": "climate.power", "on": true}, {"type": "ambient.color", "color": "green"}], "source": "multi"}
+{"text": "Pause the music and set temperature to 22 degrees.", "intents": [{"type": "media.pause"}, {"type": "climate.setTemp", "value": 22}], "source": "multi"}
+{"text": "Play the next track and increase the volume", "intents": [{"type": "media.skip", "dir": 1}, {"type": "media.volume", "delta": 8}], "source": "multi"}
+{"text": "Turn the sound up to full and set cruise control to 50.", "intents": [{"type": "media.volume", "delta": 8}, {"type": "cruise", "on": true, "speed": 50}], "source": "multi"}

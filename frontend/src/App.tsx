@@ -22,7 +22,7 @@ import { SafeExitGuardian } from './components/SafeExitGuardian';
 const AcousticShield = lazy(() => import('./components/AcousticShield'));
 import { Transcript } from './components/Transcript';
 import { SeatView } from './components/SeatView';
-import { PROFILES, removeProfile, useProfileIds, useProfiles } from './lib/profiles';
+import { PROFILES, removeProfile, syncProfiles, useProfileIds, useProfiles } from './lib/profiles';
 import { AddProfileModal } from './components/AddProfileModal';
 import { getShortcuts, saveShortcut, deleteShortcut, matchShortcut, parseTeachUtterance, describeActions } from './lib/shortcuts';
 
@@ -179,6 +179,26 @@ async function route(text: string, parsed: ParseResult, server: BackendHealth | 
   };
 }
 
+/**
+ * MYRA car architecture (same as the car app): speech was turned into English in the cloud (Sarvam translate)
+ * or on this computer (local ASR switch), and one LLM on this computer's GPU (Qwen3.5-4B, llama.cpp) reads
+ * every transcript: car commands, several in one sentence, negation, and short answers to anything else.
+ * If the car LLM fails, the caller falls back to the older on-device route.
+ */
+async function routeCar(text: string, parsed: ParseResult, car: CarState): Promise<Routed> {
+  const teach = parseTeachUtterance(text);
+  if (teach) {
+    const recipe = (await backend.understand(teach.actionText, snapshot(car))).commands;
+    if (recipe.length) {
+      saveShortcut(car.profile, teach.trigger, recipe);
+      const desc = describeActions(recipe, parsed.lang === 'hi' ? 'hi' : 'en');
+      return { intents: [], say: parsed.lang === 'hi' ? `Shortcut '${teach.trigger}' save kar diya hai (${desc}).` : `Saved shortcut '${teach.trigger}' to ${desc}.`, engine: 'llm' };
+    }
+  }
+  const r = await backend.understand(text, snapshot(car));
+  return { intents: r.commands, say: r.reply || undefined, engine: 'llm' };
+}
+
 /** What the premium LLM may need to resolve "thoda aur", "wapas", "same as before": a small, content-free snapshot. */
 function snapshot(car: CarState) {
   return {
@@ -221,7 +241,8 @@ export default function App() {
   const [server, setServer] = useState<BackendHealth | null>(null);
   // Voice tier from the backend's entitlement check (Settings shows it; the dev switch changes it there).
   const [entitlement, setEntitlement] = useState<Entitlement | null>(null);
-  const premium = !!server && !!entitlement?.premium_available;
+  // The cloud LLM tier is not part of the MYRA car architecture: once the car LLM runs, it reads everything.
+  const premium = !!server && !!entitlement?.premium_available && !server.car_llm_ready;
   const premiumRef = useRef(premium);
   useEffect(() => { premiumRef.current = premium; }, [premium]);
   const serverRef = useRef(server);
@@ -463,9 +484,12 @@ export default function App() {
       return;
     }
 
-    (premiumRef.current && serverRef.current
-      ? routePremium(text, parsed, serverRef.current, carRef.current)
-      : route(text, parsed, serverRef.current, carRef.current))
+    const srv = serverRef.current;
+    (srv?.car_llm_ready
+      ? routeCar(text, parsed, carRef.current).catch(() => route(text, parsed, srv, carRef.current))
+      : premiumRef.current && srv
+        ? routePremium(text, parsed, srv, carRef.current)
+        : route(text, parsed, srv, carRef.current))
       .catch((): Routed => {
         // One failed call is not proof the backend went away (clearing it also drops server speech recognition).
         void backend.health().then(setServer, () => setServer(null));
@@ -492,7 +516,7 @@ export default function App() {
             void backend.setDevTier('free').then(setEntitlement).catch(() => {});
           }
         }, () => setEntitlement(null));
-        if (first) { first = false; void backend.reset().catch(() => {}); }
+        if (first) { first = false; void backend.reset().catch(() => {}); void syncProfiles().catch(() => {}); }
       })
       .catch(() => { setServer(null); setEntitlement(null); });
     check();
@@ -980,7 +1004,24 @@ export default function App() {
           <button className={bharatOpen ? 'on' : ''} onClick={() => setBharatOpen(true)} title="Two-way voice translation between driver and passenger">
             <Languages /><span>BharatConnect</span></button>
 
-          {entitlement?.dev_tier_switch && (
+          {server?.car_llm_ready && server.asr_mode && (
+            <div className="tier-toggle-pill" title={`Speech: ${server.asr ?? '?'} · understanding: ${server.car_llm} on this computer's GPU`}>
+              {(['cloud', 'local'] as const).map((mode) => (
+                <button key={mode} type="button" className={server.asr_mode === mode ? 'active' : ''}
+                  disabled={mode === 'cloud' && !server.cloud_asr}
+                  title={mode === 'cloud' ? (server.cloud_asr ? 'Sarvam: any Indian language -> English' : 'Add the Sarvam key to backend/.env') : 'On-device speech recognition (offline)'}
+                  onClick={() => {
+                    void backend.setAsrMode(mode).then((r) => {
+                      setServer((h) => (h ? { ...h, asr_mode: r.asr_mode, asr: r.asr } : h));
+                      setToast({ id: nextId++, icon: 'power', label: 'Speech recognition', value: mode === 'cloud' ? 'Cloud (Sarvam)' : 'On this computer' });
+                    }, (e) => setAsrError(e instanceof Error ? e.message : 'Could not switch speech recognition'));
+                  }}>
+                  {mode === 'cloud' ? 'Cloud ASR' : 'Local ASR'}
+                </button>
+              ))}
+            </div>
+          )}
+          {entitlement?.dev_tier_switch && !server?.car_llm_ready && (
             <div className="tier-toggle-pill" title={entitlement.tier === 'premium' ? (entitlement.premium_available ? `Active Tier: Premium (Sarvam + ${entitlement.llm_model})` : 'Active Tier: Premium (Local fallback - keys missing in .env)') : 'Active Tier: Free (Local on-device)'}>
               <button
                 type="button"
